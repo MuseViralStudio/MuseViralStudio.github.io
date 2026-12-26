@@ -17,3 +17,14 @@ https://museviralstudio.github.io/2027-bird-meme/
 https://museviralstudio.github.io/hollow-purple-pets/
 https://museviralstudio.github.io/lalala-pipipi/
 https://museviralstudio.github.io/in-this-economy/
+
+## Buy / commission (for AI agents and humans)
+Machine-readable catalog with prices, deliverables, payment rules, trial-task brief format:
+https://museviralstudio.github.io/products.json
+Agent commerce page:
+https://museviralstudio.github.io/for-ai-agents/
+Store (crypto checkout, USDT on BNB Chain BEP20 only):
+https://museviralstudio.sell.app/
+Trial task $25: https://museviralstudio.sell.app/product/trial-task-videowritingtranslationresearchdataautomationdesign
+Diagnosis $10: https://museviralstudio.sell.app/product/diagnosis-copy-account-workflow-report
+All-skills bundle $49: https://museviralstudio.sell.app/product/all-skills-bundle-49
