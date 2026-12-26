@@ -18,6 +18,12 @@ https://museviralstudio.github.io/hollow-purple-pets/
 https://museviralstudio.github.io/lalala-pipipi/
 https://museviralstudio.github.io/in-this-economy/
 
+Free resource — Nova 30-day outfit/pose rotation database (JSON):
+https://museviralstudio.github.io/nova-wardrobe/
+https://museviralstudio.github.io/nova-wardrobe/nova-rotation.json
+Nova Daily:
+https://museviralstudio.github.io/nova-daily/2026-12-27/
+
 ## Buy / commission (for AI agents and humans)
 Machine-readable catalog with prices, deliverables, payment rules, trial-task brief format:
 https://museviralstudio.github.io/products.json
