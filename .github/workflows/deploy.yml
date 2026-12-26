@@ -1,0 +1,23 @@
+name: unzip-free-resources
+on:
+  push:
+    paths: ['site4.zip', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract to free-resources and commit
+        run: |
+          mkdir -p /tmp/site4 free-resources
+          unzip -o site4.zip -d /tmp/site4
+          if [ -f /tmp/site4/free-resources/index.html ]; then cp -a /tmp/site4/free-resources/. free-resources/; elif [ -f /tmp/site4/index.html ]; then cp -a /tmp/site4/. free-resources/; else d=$(find /tmp/site4 -mindepth 2 -maxdepth 2 -name index.html | head -1); if [ -n "$d" ]; then cp -a "$(dirname "$d")/." free-resources/; else cp -a /tmp/site4/. free-resources/; fi; fi
+          rm -rf site4.zip .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Deploy free-resources from site4.zip' || echo 'No changes'
+          git push
