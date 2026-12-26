@@ -1,0 +1,21 @@
+name: fix-free-resources
+on:
+  push:
+    paths: ['.github/workflows/fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          src=$(dirname "$(find free-resources -mindepth 2 -name index.html | head -1)")
+          echo "source: $src"
+          cp -a "$src/." free-resources/
+          rm -rf free-resources/site .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Fix free-resources path' || echo 'No changes'
+          git push
