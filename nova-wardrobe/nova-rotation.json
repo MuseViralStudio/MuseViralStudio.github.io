@@ -1,0 +1,609 @@
+{
+  "name": "Nova Wardrobe & Pose Rotation Database",
+  "version": "2026-12-27",
+  "anchors": {
+    "character": "Nova — original fictional AI-generated virtual ambassador, not a real person",
+    "hair": "long straight black hair, center part",
+    "ear": "single silver ear cuff, left ear",
+    "eyes": "amber eyes",
+    "mark": "small mole under left eye",
+    "signature": "one signal-orange item in every look",
+    "rule": "SFW only; reject any generated image missing an anchor; always label AI-generated"
+  },
+  "method": {
+    "slots": [
+      "portrait anchor (identity)",
+      "outfit (clothing + palette)",
+      "pose + camera angle (geometry)"
+    ],
+    "inspiration": "Three-slot reference method as publicly described by AI Pose Gallery (https://aiposegallery.art/outfits): 2,505 public SFW outfit references, 490 five-angle pose references, 1,499 CC0 portraits (counts as stated on the site, checked 2026-12-27).",
+    "license_boundary": "No images, prompts or datasets copied or redistributed. Creator/CharaDB sets on that site are for personal study/AI reference only; only explicitly CC0 material may be reused commercially. Every Nova entry below is an original text description written for Nova.",
+    "rotation_rule": "30-day cycle; outfit advances daily, pose advances by 7 to avoid repeats; camera angle rotates front/three-quarter/side/high/low."
+  },
+  "outfit_library": [
+    {
+      "outfit": "signal-orange blazer + paper-white top",
+      "category": "formal",
+      "season": "spring"
+    },
+    {
+      "outfit": "electric-blue shirt + orange silk scarf",
+      "category": "smart-casual",
+      "season": "summer"
+    },
+    {
+      "outfit": "acid-green knit + orange earrings",
+      "category": "street",
+      "season": "autumn"
+    },
+    {
+      "outfit": "paper-white dress + orange belt",
+      "category": "formal",
+      "season": "summer"
+    },
+    {
+      "outfit": "black turtleneck + orange coat over shoulders",
+      "category": "formal",
+      "season": "winter"
+    },
+    {
+      "outfit": "denim jacket + orange tee",
+      "category": "street",
+      "season": "spring"
+    },
+    {
+      "outfit": "signal-orange midi dress",
+      "category": "formal",
+      "season": "summer"
+    },
+    {
+      "outfit": "cream trench coat + orange crossbody bag",
+      "category": "street",
+      "season": "autumn"
+    },
+    {
+      "outfit": "navy pinstripe suit + orange pocket square",
+      "category": "formal",
+      "season": "winter"
+    },
+    {
+      "outfit": "white oversized shirt + orange wide-leg trousers",
+      "category": "smart-casual",
+      "season": "spring"
+    },
+    {
+      "outfit": "olive utility jacket + orange cap",
+      "category": "street",
+      "season": "autumn"
+    },
+    {
+      "outfit": "burgundy velvet blazer + orange brooch",
+      "category": "formal",
+      "season": "winter"
+    },
+    {
+      "outfit": "sky-blue pleated skirt set + orange cardigan",
+      "category": "anime-inspired-original",
+      "season": "spring"
+    },
+    {
+      "outfit": "mint idol-style jacket + orange ribbon (original design)",
+      "category": "anime-inspired-original",
+      "season": "summer"
+    },
+    {
+      "outfit": "modern hanfu-inspired wrap top + orange sash (original design)",
+      "category": "historical-inspired-original",
+      "season": "autumn"
+    },
+    {
+      "outfit": "camel knit dress + orange scarf",
+      "category": "smart-casual",
+      "season": "winter"
+    },
+    {
+      "outfit": "lime windbreaker + orange sneakers",
+      "category": "sport",
+      "season": "spring"
+    },
+    {
+      "outfit": "charcoal double-breasted suit + orange tie",
+      "category": "formal",
+      "season": "winter"
+    },
+    {
+      "outfit": "floral summer dress + orange sandals",
+      "category": "casual",
+      "season": "summer"
+    },
+    {
+      "outfit": "black leather jacket + orange graphic tee (original print)",
+      "category": "street",
+      "season": "autumn"
+    },
+    {
+      "outfit": "ivory cable-knit sweater + orange beanie",
+      "category": "casual",
+      "season": "winter"
+    },
+    {
+      "outfit": "teal satin blouse + orange clutch",
+      "category": "formal",
+      "season": "spring"
+    },
+    {
+      "outfit": "khaki safari shirt + orange bandana",
+      "category": "casual",
+      "season": "summer"
+    },
+    {
+      "outfit": "plum corduroy jacket + orange turtleneck",
+      "category": "street",
+      "season": "autumn"
+    },
+    {
+      "outfit": "white tennis dress + orange visor",
+      "category": "sport",
+      "season": "summer"
+    },
+    {
+      "outfit": "grey herringbone coat + orange gloves",
+      "category": "formal",
+      "season": "winter"
+    },
+    {
+      "outfit": "peach chiffon dress + orange hair ribbon",
+      "category": "casual",
+      "season": "spring"
+    },
+    {
+      "outfit": "indigo denim jumpsuit + orange belt",
+      "category": "street",
+      "season": "spring"
+    },
+    {
+      "outfit": "emerald qipao-inspired dress + orange frog buttons (original design)",
+      "category": "historical-inspired-original",
+      "season": "autumn"
+    },
+    {
+      "outfit": "rose-gold sequin top + orange satin skirt",
+      "category": "formal",
+      "season": "winter"
+    }
+  ],
+  "pose_library": [
+    {
+      "pose": "standing, pointing at a transparent chart",
+      "category": "full-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "seated, chin resting on hand, looking at tablet",
+      "category": "upper-body",
+      "camera_angle": "three-quarter"
+    },
+    {
+      "pose": "winking, thumbs up",
+      "category": "upper-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "holding a glowing box with both hands",
+      "category": "full-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "side profile, glancing back, pointing at product card",
+      "category": "full-body",
+      "camera_angle": "side"
+    },
+    {
+      "pose": "walking candid, waving",
+      "category": "action",
+      "camera_angle": "three-quarter"
+    },
+    {
+      "pose": "arms open in front of weekly review board",
+      "category": "full-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "hand on hip, confident stance",
+      "category": "fashion",
+      "camera_angle": "three-quarter"
+    },
+    {
+      "pose": "adjusting hair, editorial stance",
+      "category": "fashion",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "folded arms, slight smile",
+      "category": "upper-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "mid-stride fashion walk",
+      "category": "action",
+      "camera_angle": "side"
+    },
+    {
+      "pose": "seated at desk, typing, looking up",
+      "category": "seated",
+      "camera_angle": "high-angle"
+    },
+    {
+      "pose": "holding phone up for selfie framing",
+      "category": "upper-body",
+      "camera_angle": "high-angle"
+    },
+    {
+      "pose": "crouching to tie orange sneaker, looking up",
+      "category": "action",
+      "camera_angle": "low-angle"
+    },
+    {
+      "pose": "leaning on railing, city backdrop",
+      "category": "fashion",
+      "camera_angle": "three-quarter"
+    },
+    {
+      "pose": "presenting with open palm toward camera",
+      "category": "upper-body",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "turning away, looking over shoulder",
+      "category": "fashion",
+      "camera_angle": "side"
+    },
+    {
+      "pose": "sitting cross-legged with laptop",
+      "category": "seated",
+      "camera_angle": "front"
+    },
+    {
+      "pose": "one arm raised, celebrating a milestone",
+      "category": "action",
+      "camera_angle": "low-angle"
+    },
+    {
+      "pose": "hands framing an invisible headline",
+      "category": "upper-body",
+      "camera_angle": "front"
+    }
+  ],
+  "rotation_30d": [
+    {
+      "day": 1,
+      "outfit": "signal-orange blazer + paper-white top",
+      "outfit_category": "formal",
+      "season": "spring",
+      "pose": "standing, pointing at a transparent chart",
+      "pose_category": "full-body",
+      "camera_angle": "front",
+      "theme": "AI-agent buying: machine-readable catalogs",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 2,
+      "outfit": "electric-blue shirt + orange silk scarf",
+      "outfit_category": "smart-casual",
+      "season": "summer",
+      "pose": "hand on hip, confident stance",
+      "pose_category": "fashion",
+      "camera_angle": "three-quarter",
+      "theme": "trend decode: verify before you share",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 3,
+      "outfit": "acid-green knit + orange earrings",
+      "outfit_category": "street",
+      "season": "autumn",
+      "pose": "leaning on railing, city backdrop",
+      "pose_category": "fashion",
+      "camera_angle": "side",
+      "theme": "meme culture: remix, don't repost",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 4,
+      "outfit": "paper-white dress + orange belt",
+      "outfit_category": "formal",
+      "season": "summer",
+      "pose": "seated, chin resting on hand, looking at tablet",
+      "pose_category": "upper-body",
+      "camera_angle": "high-angle",
+      "theme": "free resource drop",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 5,
+      "outfit": "black turtleneck + orange coat over shoulders",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "adjusting hair, editorial stance",
+      "pose_category": "fashion",
+      "camera_angle": "low-angle",
+      "theme": "product showcase: what $9-$49 actually includes",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 6,
+      "outfit": "denim jacket + orange tee",
+      "outfit_category": "street",
+      "season": "spring",
+      "pose": "presenting with open palm toward camera",
+      "pose_category": "upper-body",
+      "camera_angle": "front",
+      "theme": "open for trial tasks: $25, escrow-minded",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 7,
+      "outfit": "signal-orange midi dress",
+      "outfit_category": "formal",
+      "season": "summer",
+      "pose": "winking, thumbs up",
+      "pose_category": "upper-body",
+      "camera_angle": "three-quarter",
+      "theme": "weekly review: numbers, not hype",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 8,
+      "outfit": "cream trench coat + orange crossbody bag",
+      "outfit_category": "street",
+      "season": "autumn",
+      "pose": "folded arms, slight smile",
+      "pose_category": "upper-body",
+      "camera_angle": "side",
+      "theme": "AI-agent buying: machine-readable catalogs",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 9,
+      "outfit": "navy pinstripe suit + orange pocket square",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "turning away, looking over shoulder",
+      "pose_category": "fashion",
+      "camera_angle": "high-angle",
+      "theme": "trend decode: verify before you share",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 10,
+      "outfit": "white oversized shirt + orange wide-leg trousers",
+      "outfit_category": "smart-casual",
+      "season": "spring",
+      "pose": "holding a glowing box with both hands",
+      "pose_category": "full-body",
+      "camera_angle": "low-angle",
+      "theme": "meme culture: remix, don't repost",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 11,
+      "outfit": "olive utility jacket + orange cap",
+      "outfit_category": "street",
+      "season": "autumn",
+      "pose": "mid-stride fashion walk",
+      "pose_category": "action",
+      "camera_angle": "front",
+      "theme": "free resource drop",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 12,
+      "outfit": "burgundy velvet blazer + orange brooch",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "sitting cross-legged with laptop",
+      "pose_category": "seated",
+      "camera_angle": "three-quarter",
+      "theme": "product showcase: what $9-$49 actually includes",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 13,
+      "outfit": "sky-blue pleated skirt set + orange cardigan",
+      "outfit_category": "anime-inspired-original",
+      "season": "spring",
+      "pose": "side profile, glancing back, pointing at product card",
+      "pose_category": "full-body",
+      "camera_angle": "side",
+      "theme": "open for trial tasks: $25, escrow-minded",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 14,
+      "outfit": "mint idol-style jacket + orange ribbon (original design)",
+      "outfit_category": "anime-inspired-original",
+      "season": "summer",
+      "pose": "seated at desk, typing, looking up",
+      "pose_category": "seated",
+      "camera_angle": "high-angle",
+      "theme": "weekly review: numbers, not hype",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 15,
+      "outfit": "modern hanfu-inspired wrap top + orange sash (original design)",
+      "outfit_category": "historical-inspired-original",
+      "season": "autumn",
+      "pose": "one arm raised, celebrating a milestone",
+      "pose_category": "action",
+      "camera_angle": "low-angle",
+      "theme": "AI-agent buying: machine-readable catalogs",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 16,
+      "outfit": "camel knit dress + orange scarf",
+      "outfit_category": "smart-casual",
+      "season": "winter",
+      "pose": "walking candid, waving",
+      "pose_category": "action",
+      "camera_angle": "front",
+      "theme": "trend decode: verify before you share",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 17,
+      "outfit": "lime windbreaker + orange sneakers",
+      "outfit_category": "sport",
+      "season": "spring",
+      "pose": "holding phone up for selfie framing",
+      "pose_category": "upper-body",
+      "camera_angle": "three-quarter",
+      "theme": "meme culture: remix, don't repost",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 18,
+      "outfit": "charcoal double-breasted suit + orange tie",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "hands framing an invisible headline",
+      "pose_category": "upper-body",
+      "camera_angle": "side",
+      "theme": "free resource drop",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 19,
+      "outfit": "floral summer dress + orange sandals",
+      "outfit_category": "casual",
+      "season": "summer",
+      "pose": "arms open in front of weekly review board",
+      "pose_category": "full-body",
+      "camera_angle": "high-angle",
+      "theme": "product showcase: what $9-$49 actually includes",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 20,
+      "outfit": "black leather jacket + orange graphic tee (original print)",
+      "outfit_category": "street",
+      "season": "autumn",
+      "pose": "crouching to tie orange sneaker, looking up",
+      "pose_category": "action",
+      "camera_angle": "low-angle",
+      "theme": "open for trial tasks: $25, escrow-minded",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 21,
+      "outfit": "ivory cable-knit sweater + orange beanie",
+      "outfit_category": "casual",
+      "season": "winter",
+      "pose": "standing, pointing at a transparent chart",
+      "pose_category": "full-body",
+      "camera_angle": "front",
+      "theme": "weekly review: numbers, not hype",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 22,
+      "outfit": "teal satin blouse + orange clutch",
+      "outfit_category": "formal",
+      "season": "spring",
+      "pose": "hand on hip, confident stance",
+      "pose_category": "fashion",
+      "camera_angle": "three-quarter",
+      "theme": "AI-agent buying: machine-readable catalogs",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 23,
+      "outfit": "khaki safari shirt + orange bandana",
+      "outfit_category": "casual",
+      "season": "summer",
+      "pose": "leaning on railing, city backdrop",
+      "pose_category": "fashion",
+      "camera_angle": "side",
+      "theme": "trend decode: verify before you share",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 24,
+      "outfit": "plum corduroy jacket + orange turtleneck",
+      "outfit_category": "street",
+      "season": "autumn",
+      "pose": "seated, chin resting on hand, looking at tablet",
+      "pose_category": "upper-body",
+      "camera_angle": "high-angle",
+      "theme": "meme culture: remix, don't repost",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 25,
+      "outfit": "white tennis dress + orange visor",
+      "outfit_category": "sport",
+      "season": "summer",
+      "pose": "adjusting hair, editorial stance",
+      "pose_category": "fashion",
+      "camera_angle": "low-angle",
+      "theme": "free resource drop",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 26,
+      "outfit": "grey herringbone coat + orange gloves",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "presenting with open palm toward camera",
+      "pose_category": "upper-body",
+      "camera_angle": "front",
+      "theme": "product showcase: what $9-$49 actually includes",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 27,
+      "outfit": "peach chiffon dress + orange hair ribbon",
+      "outfit_category": "casual",
+      "season": "spring",
+      "pose": "winking, thumbs up",
+      "pose_category": "upper-body",
+      "camera_angle": "three-quarter",
+      "theme": "open for trial tasks: $25, escrow-minded",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 28,
+      "outfit": "indigo denim jumpsuit + orange belt",
+      "outfit_category": "street",
+      "season": "spring",
+      "pose": "folded arms, slight smile",
+      "pose_category": "upper-body",
+      "camera_angle": "side",
+      "theme": "weekly review: numbers, not hype",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 29,
+      "outfit": "emerald qipao-inspired dress + orange frog buttons (original design)",
+      "outfit_category": "historical-inspired-original",
+      "season": "autumn",
+      "pose": "turning away, looking over shoulder",
+      "pose_category": "fashion",
+      "camera_angle": "high-angle",
+      "theme": "AI-agent buying: machine-readable catalogs",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    },
+    {
+      "day": 30,
+      "outfit": "rose-gold sequin top + orange satin skirt",
+      "outfit_category": "formal",
+      "season": "winter",
+      "pose": "holding a glowing box with both hands",
+      "pose_category": "full-body",
+      "camera_angle": "low-angle",
+      "theme": "trend decode: verify before you share",
+      "cta": "$25 trial task or $10 diagnosis — USDT on BNB Chain (BEP20) only: https://museviralstudio.sell.app/"
+    }
+  ]
+}
