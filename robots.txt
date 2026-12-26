@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://example.github.io/sitemap.xml
+Sitemap: https://museviralstudio.github.io/sitemap.xml
