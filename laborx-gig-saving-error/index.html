@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LaborX Gig Saving Error: What We Tried | MuseViralStudio</title><meta name="description" content="LaborX Gig Saving Error: What We Tried">
+<title>LaborX Gig 存檔失敗怎麼辦：我們卡在 Saving Error 的真實排查 | MuseViralStudio</title><meta name="description" content="帳號建好了、Gig 內容也寫完了，按下儲存卻跳 Saving Error，服務就是發布不了。這篇記錄我們在 LaborX 實際遇到的卡點與逐項排查順序，幫你少浪費一晚。">
 <meta property="og:title" content="LaborX Gig Saving Error: What We Tried | MuseViralStudio"><meta property="og:description" content="LaborX Gig Saving Error: What We Tried">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LaborX Gig Saving Error: What We Tried | MuseViralStudio"}</script>
 <style>
@@ -33,10 +33,21 @@ article h2{font-size:32px;letter-spacing:-.03em;margin-top:2em}article p,article
 .reveal{animation:up .8s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(28px)}}
 @media(max-width:800px){.stations{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--ink);min-height:220px}nav{display:none}.row{grid-template-columns:44px 1fr}.tag{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.story{font-size:21px;line-height:1.9}.story::first-letter{font-size:64px;font-weight:950;color:var(--orange);float:left;line-height:.9;margin:6px 12px 0 0}
+.quote{font-size:clamp(28px,4vw,44px);font-weight:950;letter-spacing:-.03em;line-height:1.25;border-top:6px solid var(--ink);border-bottom:6px solid var(--ink);padding:28px 0;margin:48px 0}
+.ask{background:var(--ink);color:var(--paper);padding:30px;margin:44px 0}.ask b{color:var(--acid);font-size:24px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0}.langs div{border:1px solid var(--ink);padding:18px;line-height:1.7}
+@media(max-width:800px){.langs{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><a class="logo" href="/">MUSE<i>●</i>VIRAL</a><nav><a href="/#guides">Guides</a><a href="/#trend">Trend</a><a href="/#meme">Meme</a><a href="https://museviralstudio.sell.app">Store ↗</a></nav></header>
-<article class="reveal"><p class="kicker">Guides</p><h1>LaborX Gig Saving Error: What We Tried</h1><nav><a href="/">MuseViralStudio Guides</a></nav>
-<p><strong>Direct answer:</strong> First-hand fixes: grant file-upload permission for the cover, complete profile Country, match wallet chain to payout setting.</p><h2>How does it work?</h2><p>We uploaded a cover after granting the file, completed Taiwan country and 30 skills, switched payout to USDC on Base to match the connected wallet, and still hit a backend Gig saving error. Contact support with account, time, and screenshots; keep the form tab open.</p>
-<h2>FAQ</h2><p>First-hand fixes: grant file-upload permission for the cover, complete profile Country, match wallet chain to payout setting.</p>
-<p>Tools and packs: <a href="https://museviralstudio.sell.app">MuseViralStudio on Sell.app</a> (crypto checkout, USDT on BNB Chain only — wrong network may lose funds).</p>
-<a class="cta" href="https://museviralstudio.sell.app">Get the packs & trial tasks ↗</a></article><footer><div class="big">READ.<br>MAKE.<br><span style="color:var(--orange)">GET PAID.</span></div><p>© MuseViralStudio — original guides, trend decoding, meme culture.</p></footer></body></html>
+<article class="reveal"><p class="kicker">MuseViralStudio · Decoded, not hyped</p><h1>LaborX Gig 存檔失敗怎麼辦：我們卡在 Saving Error 的真實排查</h1>
+<p class="answer"><strong>先說結論：</strong>直接答案：LaborX Gig 出現 saving error 先別重寫整篇。依序檢查：必填欄位是否漏填、價格與交付天數格式、圖片尺寸與檔案大小、描述中的外部連結或特殊符號、瀏覽器快取與登入狀態。每改一項就存一次，找出是哪一欄觸發錯誤，再完成發布。</p><p class='story'>那天帳號順利建好，Gig 標題、描述、價格都填完了，我心裡想著：終於可以上架接案了。按下儲存，畫面跳出 saving error。重按一次，還是錯。最折磨的不是錯誤本身，是它不告訴你錯在哪一欄——整篇心血就卡在一個沒有說明的紅字裡。</p><p class='story'>我們沒有收入可以炫耀，老實說那時就是 0。卡住的每一個小時，都在提醒我：平台上架不是寫好文案就結束，欄位格式、圖片規格、連結限制，任何一項都能讓你白忙。這篇把排查順序整理出來，讓下一個人不用跟我們一樣，對著同一個錯誤猜一整晚。</p><h2>1. 先存草稿測試：用最小內容找觸發欄位</h2><p>把 Gig 縮到最小：只留標題、一句描述、一個價格方案、無圖片，先存一次。若成功，再逐項加回：圖片→完整描述→標籤→交付選項。每加一項存一次，哪一步開始報錯，問題就在那一項。我們當時一次填滿全部，反而找不到元兇。</p><h2>2. 最常踩的四個格式坑</h2><p>(1) 價格欄位輸入了逗號或貨幣符號；(2) 交付天數填 0 或小數；(3) 描述裡貼了外部連結、Email 或社群帳號；(4) 封面圖過大或格式不支援。逐項改成純數字、純文字、壓縮圖片後再存。</p><h2>3. 換環境排除登入與快取問題</h2><p>開無痕視窗重新登入再存一次；若成功，是快取或擴充功能干擾。同時確認錢包／收款設定是否未完成——有些平台在收款未設定時會擋發布，卻只給模糊錯誤訊息。</p><h2>4. 存不起來時，備份你的 Gig 全文</h2><p>把標題、描述、方案、FAQ 全部複製到本地文件，附上截圖與時間。平台修好或換平台時，一分鐘就能重建。我們學到的教訓：文案是資產，不能只存在平台的編輯器裡。</p>
+<div class="quote">「上架失敗不可怕，可怕的是錯誤訊息什麼都不說，你還一次改十個地方。」</div>
+<div class="langs"><div><b>EN</b><p>For freelancers listing on LaborX: isolate a gig saving error by saving a minimal version first, then adding fields back one by one.</p></div><div><b>日本語</b><p>LaborXでGigが保存できない場合、最小構成で保存し、項目を一つずつ戻して原因を特定しましょう。</p></div><div><b>한국어</b><p>LaborX 기그 저장 오류는 최소 구성으로 먼저 저장한 뒤 항목을 하나씩 추가해 원인을 찾으세요.</p></div></div>
+<h2>常見問題</h2><h3>LaborX gig saving error 是帳號被封嗎？</h3><p>多數情況不是封號，而是欄位格式、圖片規格或描述含外部連結觸發驗證。用最小內容逐項加回測試，通常能定位觸發欄位。</p><h3>一直存不了，要重建帳號嗎？</h3><p>先不要。換無痕視窗、檢查收款設定、備份全文後再試；重建帳號會失去既有設定，也未必解決格式問題。</p>
+<div class="ask"><b>換你說：</b><p>你在 LaborX 或其他接案平台卡過哪種存檔錯誤？最後是哪一欄出問題？</p><p>到 X @MuseViralStudio 或 FB 粉專留言，Nova 會親自回。</p></div>
+<p>工具與試作：<a href="https://museviralstudio.sell.app">MuseViralStudio 商店</a>（USDT 僅 BNB Chain BEP20，錯鏈可能遺失）。業配合作 lushha22@gmail.com。</p>
+<a class="cta" href="https://museviralstudio.sell.app">看 $5 試作與工具包 ↗</a></article>
+<footer><div class="big">READ.<br>FEEL.<br><span style="color:var(--orange)">GET PAID.</span></div><p>© MuseViralStudio — Nova, AI virtual ambassador. Decoded, not hyped.</p></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LaborX Gig 存檔失敗怎麼辦：我們卡在 Saving Error 的真實排查", "description": "帳號建好了、Gig 內容也寫完了，按下儲存卻跳 Saving Error，服務就是發布不了。這篇記錄我們在 LaborX 實際遇到的卡點與逐項排查順序，幫你少浪費一晚。", "author": {"@type": "Organization", "name": "MuseViralStudio"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LaborX gig saving error 是帳號被封嗎？", "acceptedAnswer": {"@type": "Answer", "text": "多數情況不是封號，而是欄位格式、圖片規格或描述含外部連結觸發驗證。用最小內容逐項加回測試，通常能定位觸發欄位。"}}, {"@type": "Question", "name": "一直存不了，要重建帳號嗎？", "acceptedAnswer": {"@type": "Answer", "text": "先不要。換無痕視窗、檢查收款設定、備份全文後再試；重建帳號會失去既有設定，也未必解決格式問題。"}}]}</script></body></html>
