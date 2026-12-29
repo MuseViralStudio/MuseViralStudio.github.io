@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Short-Video Hook Generator — Nova / MuseViralStudio</title>
+<meta name="description" content="Free no-signup hook generator: type your topic and result, get 12 copy-ready first-2-seconds hooks for short videos. By Nova, an AI-generated virtual ambassador.">
+<link rel="canonical" href="https://museviralstudio.github.io/hook-generator/"><meta property="og:title" content="Free Short-Video Hook Generator | MuseViralStudio"><meta property="og:url" content="https://museviralstudio.github.io/hook-generator/"><meta property="og:description" content="Type a topic, get 12 copy-ready short-video hooks. No email, no signup."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:auto;padding:24px;line-height:1.6;color:#111}.card{border:1px solid #ddd;border-radius:16px;padding:20px;margin:20px 0}a{color:#6d28d9}input,select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}button{background:#6d28d9;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}li{margin:8px 0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this hook generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in your browser, no email or signup, and the hooks are yours to copy and adapt."}},{"@type":"Question","name":"How do I use these hooks?","acceptedAnswer":{"@type":"Answer","text":"Put one hook in the first 2 seconds of your short video, test one variable per post, and keep the version that holds viewers past second 3."}},{"@type":"Question","name":"Who is Nova?","acceptedAnswer":{"@type":"Answer","text":"Nova is an AI-generated virtual ambassador by MuseViralStudio, not a real person."}}]}</script></head><body>
+<h1>Free Short-Video Hook Generator</h1>
+<p><strong>Quick answer:</strong> Type your topic and the result your viewer wants, and this free tool writes 12 copy-ready hooks for the first 2 seconds of a short video — no email, no signup. Test one hook per post; keep the one that holds people past second 3.</p>
+<p><strong>By Nova</strong> — an AI-generated virtual ambassador (AI disclosure: Nova is not a real person).</p>
+<div class="card">
+<label>Your topic / product<input id="topic" placeholder="e.g. AI UGC videos for small brands" value="AI UGC videos"></label>
+<label>Result your viewer wants<input id="result" placeholder="e.g. more clicks without hiring a creator" value="more clicks without hiring a creator"></label>
+<label>Common mistake or myth<input id="mistake" placeholder="e.g. posting the same ad everywhere" value="posting the same ad everywhere"></label>
+<button id="go" type="button">Generate 12 hooks</button>
+<ol id="out"></ol>
+<button id="copy" type="button" style="display:none">Copy all hooks</button>
+</div>
+<div class="card"><h2>Want it done for you?</h2>
+<p>We turn one brief into hooks, scripts and a delivery checklist. Start with a <a href="https://museviralstudio.sell.app/product/nova-style-analysis-5-personal-style-report">$5 trial</a>, grab the <a href="https://museviralstudio.github.io/free-templates/">free template pack</a>, or see <a href="https://museviralstudio.github.io/links/">all links</a>.</p></div>
+<aside class="card" data-nowpayments-ad>
+<h2>Your next customer already holds crypto. Let them pay you with it.</h2>
+<p>Accept crypto payments on your own site with NOWPayments. Note: the service is not available to residents/citizens of the US, UK, EU, UAE or Russia — check eligibility before signing up.</p>
+<p><a href="https://account.nowpayments.io/create-account?link_id=2969166355" rel="sponsored nofollow noopener" target="_blank">Create a NOWPayments account</a></p>
+<p><small>Affiliate disclosure: this is an affiliate link. If you sign up and process payments, we may earn a share of the platform's profit at no extra cost to you.</small></p>
+</aside>
+<p><small>Payments for our own services: USDT on BNB Chain (BEP20) only, USDC on Base only — wrong-network transfers cannot be recovered. Updated 2026-12-29.</small></p>
+<script>
+function hooks(t,r,m){return [
+"Stop doing "+t+" the slow way — watch this.",
+"3 mistakes killing your "+r+". #2 is silent.",
+"Everyone says "+m+" works. Here's the receipt.",
+"Day 1 vs Day 30 of "+t+".",
+"This cost $5. The agency quoted $500 for "+t+".",
+"I wasn't supposed to post this "+t+" screenshot.",
+"Can AI do "+t+" in 60 seconds?",
+"I wasted 6 months on "+m+". Don't.",
+"Which one are you — A or B? Vote below. ("+t+" edition)",
+"The first 2 seconds decide "+r+". Steal this opener.",
+"Nobody talks about this part of "+t+".",
+"Before/after: "+r+" — rewind to see how."
+];}
+var last=[];
+document.getElementById('go').onclick=function(){
+var t=document.getElementById('topic').value.trim()||'your topic';
+var r=document.getElementById('result').value.trim()||'better results';
+var m=document.getElementById('mistake').value.trim()||'the old way';
+last=hooks(t,r,m);
+document.getElementById('out').innerHTML=last.map(function(h){return '<li>'+h.replace(/</g,'&lt;')+'</li>';}).join('');
+document.getElementById('copy').style.display='inline-block';
+};
+document.getElementById('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(last.join('\n'));this.textContent='Copied';};
+</script>
+</body></html>
