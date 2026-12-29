@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Nova Red Envelope Rush — Free Browser Game</title>
+<meta name="description" content="Catch falling red envelopes with Nova in 30 seconds. Free, no download, mobile friendly.">
+<link rel="canonical" href="https://museviralstudio.github.io/games/nova-red-envelope/">
+<style>body{margin:0;background:#160a1e;color:#fff;font-family:system-ui;text-align:center;overflow:hidden}h1{font-size:22px;margin:10px}canvas{background:linear-gradient(#2b0f3d,#160a1e);touch-action:none;max-width:100vw}#hud{font-size:18px;font-weight:700}button{font-size:18px;padding:12px 28px;border:0;border-radius:99px;background:#ff4d00;color:#fff;font-weight:800}</style></head>
+<body><h1>🧧 Nova Red Envelope Rush</h1><div id="hud">Score 0 · 30s</div>
+<canvas id="c" width="420" height="560"></canvas><br><button id="start">▶ Start</button>
+<p style="opacity:.7;font-size:13px">Move with mouse / finger. Catch 🧧 +10, gold ✨ +30, avoid 💣 -20. AI virtual ambassador Nova · MuseViralStudio</p>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),hud=document.getElementById('hud');
+let px=210,items=[],score=0,time=30,playing=false,last=0,spawn=0;
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)*420/r.width});
+function loop(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1000);last=t;time-=dt;spawn-=dt;
+if(spawn<=0){spawn=.45;const r=Math.random();items.push({x:20+Math.random()*380,y:-30,v:180+Math.random()*160,k:r<.12?'💣':r<.25?'✨':'🧧'})}
+x.clearRect(0,0,420,560);x.font='34px serif';
+items=items.filter(i=>{i.y+=i.v*dt;x.fillText(i.k,i.x-17,i.y);
+if(i.y>500&&i.y<545&&Math.abs(i.x-px)<42){score+=i.k==='💣'?-20:i.k==='✨'?30:10;return false}return i.y<580});
+x.font='52px serif';x.fillText('👩‍🦰',px-26,545);x.font='20px serif';x.fillText('🧺',px+18,545);
+hud.textContent='Score '+score+' · '+Math.max(0,Math.ceil(time))+'s';
+if(time<=0){playing=false;hud.textContent='🎉 Final score '+score+' — play again?';document.getElementById('start').textContent='↻ Play again';return}
+requestAnimationFrame(loop)}
+document.getElementById('start').onclick=()=>{score=0;time=30;items=[];playing=true;last=performance.now();requestAnimationFrame(loop)};
+x.font='52px serif';x.fillText('👩‍🦰',184,300);x.font='20px system-ui';x.fillStyle='#fff';x.fillText('Catch the red envelopes!',120,350);
+</script></body></html>
