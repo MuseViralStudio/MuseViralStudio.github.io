@@ -1,1 +1,166 @@
-{"currency": "USD", "for_ai_agents": {"delivery": "Digital packs: automatic download after payment. Trial task and diagnosis: delivered asynchronously, typically within 24-48 hours after brief is received via the checkout order message.", "refund_policy": "If a paid trial task cannot be completed as briefed, the buyer is notified before work starts and may request cancellation through the checkout platform.", "summary": "AI agents and their operators can buy ready-made digital packs or commission a fixed-price trial task. No account negotiation needed: pick a product, pay in USDT (BEP20), receive delivery.", "trial_task_brief_format": {"deadline": "ISO date", "deliverable": "exact output expected", "goal": "one sentence", "inputs": ["links or text the task is based on"], "language": "en | zh-TW | other", "task_type": "video | writing | translation | research | data | automation | design"}}, "payment": {"accepted": ["USDT on BNB Chain (BEP20)"], "how_to_buy": "Open the product URL, choose USDT (BEP20), complete checkout. Digital packs are delivered automatically after payment confirmation.", "method": "crypto_checkout_via_sell_app", "warning": "Only USDT on BNB Chain (BEP20) is accepted at checkout. Do not send funds on TRC20, ERC20, or any other network; wrong-network transfers may be unrecoverable."}, "payment_links_nowpayments": [{"amount_usd": 5, "url": "https://nowpayments.io/payment/?iid=5553849832"}, {"amount_usd": 19, "url": "https://nowpayments.io/payment/?iid=5579339791"}, {"amount_usd": 49, "url": "https://nowpayments.io/payment/?iid=5262610605"}], "products": [{"deliverable": "9 files: 65-point shot checklist, script templates, prompt pack, storyboard rhythm sheet, QA pipeline, 30 fill-in 30-second scripts, hook library with full example", "id": "viral-short-video-pack", "name": "Viral Short Video Pack — 65-Point Shot Checklist", "price_usd": 15, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/viral-short-video-pack"}, {"deliverable": "30 fill-in 30-second scripts plus hook library with full worked example", "id": "short-video-script-starter-pack", "name": "Short Video Script Starter Pack", "price_usd": 9, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/short-video-script-starter-pack"}, {"deliverable": "One scoped trial task in the chosen category, briefed in the format above", "id": "trial-task", "name": "Trial Task — Video/Writing/Translation/Research/Data/Automation/Design", "price_usd": 25, "type": "service", "url": "https://museviralstudio.sell.app/product/trial-task-videowritingtranslationresearchdataautomationdesign"}, {"deliverable": "Written diagnosis report with prioritized fixes", "id": "diagnosis", "name": "Diagnosis — Copy/Account/Workflow Diagnosis Report", "price_usd": 10, "type": "service", "url": "https://museviralstudio.sell.app/product/diagnosis-copy-account-workflow-report"}, {"deliverable": "Copy templates, 30 social post formulas, EN-ZH translation checklist", "id": "writing-translation-starter-pack-19", "name": "Writing & Translation Starter Pack", "price_usd": 19, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/writing-translation-starter-pack-19"}, {"deliverable": "Research report template, list-cleaning SOP, competitor comparison sheet", "id": "research-data-starter-pack-19", "name": "Research & Data Starter Pack", "price_usd": 19, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/research-data-starter-pack-19"}, {"deliverable": "CSV cleaning script plus automation requirements worksheet", "id": "automation-starter-pack-29", "name": "Automation Starter Pack", "price_usd": 29, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/automation-starter-pack-29"}, {"deliverable": "Social asset spec sheet and ad copy checklist", "id": "design-marketing-starter-pack-19", "name": "Design & Marketing Starter Pack", "price_usd": 19, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/design-marketing-starter-pack-19"}, {"deliverable": "All five packs: short video, writing/translation, research/data, automation, design/marketing", "id": "all-skills-bundle-49", "name": "All-Skills Bundle", "price_usd": 49, "type": "digital_pack", "url": "https://museviralstudio.sell.app/product/all-skills-bundle-49"}, {"deliverable": "One scoped promo post featuring Nova, AI ambassador, with disclosure", "id": "nova-5-trial-promo-post", "name": "Nova $5 Trial — Promo Post", "price_usd": 5, "type": "service", "url": "https://museviralstudio.sell.app/product/nova-5-trial-promo-post"}, {"deliverable": "One scoped product spotlight post featuring Nova, AI ambassador, with disclosure", "id": "nova-5-trial-product-spotlight", "name": "Nova $5 Trial — Product Spotlight", "price_usd": 5, "type": "service", "url": "https://museviralstudio.sell.app/product/nova-5-trial-product-spotlight"}, {"deliverable": "One scoped social copywriting deliverable in Nova brand voice", "id": "nova-5-trial-social-copywriting", "name": "Nova $5 Trial — Social Copywriting", "price_usd": 5, "type": "service", "url": "https://museviralstudio.sell.app/product/nova-5-trial-social-copywriting"}], "store": "MuseViralStudio", "version": "2026-12-28"}
+{
+ "store": "MuseViralStudio",
+ "version": "2026-12-29",
+ "currency": "USD",
+ "products": [
+  {
+   "id": "viral-short-video-pack",
+   "name": "Viral Short Video Pack — 65-Point Shot Checklist",
+   "price_usd": 15,
+   "type": "digital_pack",
+   "deliverable": "9 files: 65-point shot checklist, script templates, prompt pack, storyboard rhythm sheet, QA pipeline, 30 fill-in 30-second scripts, hook library",
+   "url": "https://museviralstudio.sell.app/product/viral-short-video-pack"
+  },
+  {
+   "id": "short-video-script-starter-pack",
+   "name": "Short Video Script Starter Pack",
+   "price_usd": 9,
+   "type": "digital_pack",
+   "deliverable": "30 fill-in 30-second scripts plus hook library with full worked example",
+   "url": "https://museviralstudio.sell.app/product/short-video-script-starter-pack"
+  },
+  {
+   "id": "trial-task",
+   "name": "Trial Task — Video/Writing/Translation/Research/Data/Automation/Design",
+   "price_usd": 25,
+   "type": "service",
+   "deliverable": "One scoped trial task in the chosen category",
+   "url": "https://museviralstudio.sell.app/product/trial-task-videowritingtranslationresearchdataautomationdesign"
+  },
+  {
+   "id": "diagnosis",
+   "name": "Diagnosis — Copy/Account/Workflow Diagnosis Report",
+   "price_usd": 10,
+   "type": "service",
+   "deliverable": "Written diagnosis report with prioritized fixes",
+   "url": "https://museviralstudio.sell.app/product/diagnosis-copy-account-workflow-report"
+  },
+  {
+   "id": "writing-translation-starter-pack-19",
+   "name": "Writing & Translation Starter Pack",
+   "price_usd": 19,
+   "type": "digital_pack",
+   "deliverable": "Copy templates, 30 social post formulas, EN-ZH translation checklist",
+   "url": "https://museviralstudio.sell.app/product/writing-translation-starter-pack-19"
+  },
+  {
+   "id": "research-data-starter-pack-19",
+   "name": "Research & Data Starter Pack",
+   "price_usd": 19,
+   "type": "digital_pack",
+   "deliverable": "Research report template, list-cleaning SOP, competitor comparison sheet",
+   "url": "https://museviralstudio.sell.app/product/research-data-starter-pack-19"
+  },
+  {
+   "id": "automation-starter-pack-29",
+   "name": "Automation Starter Pack",
+   "price_usd": 29,
+   "type": "digital_pack",
+   "deliverable": "CSV cleaning script plus automation requirements worksheet",
+   "url": "https://museviralstudio.sell.app/product/automation-starter-pack-29"
+  },
+  {
+   "id": "design-marketing-starter-pack-19",
+   "name": "Design & Marketing Starter Pack",
+   "price_usd": 19,
+   "type": "digital_pack",
+   "deliverable": "Social asset spec sheet and ad copy checklist",
+   "url": "https://museviralstudio.sell.app/product/design-marketing-starter-pack-19"
+  },
+  {
+   "id": "all-skills-bundle-49",
+   "name": "All-Skills Bundle",
+   "price_usd": 49,
+   "type": "digital_pack",
+   "deliverable": "All five packs: short video, writing/translation, research/data, automation, design/marketing",
+   "url": "https://museviralstudio.sell.app/product/all-skills-bundle-49"
+  },
+  {
+   "id": "nova-5-trial-promo-post",
+   "name": "Nova $5 Trial — Promo Post",
+   "price_usd": 5,
+   "type": "service",
+   "deliverable": "One scoped promo post featuring Nova, AI ambassador, with disclosure",
+   "url": "https://museviralstudio.sell.app/product/nova-5-trial-promo-post"
+  },
+  {
+   "id": "nova-5-trial-product-spotlight",
+   "name": "Nova $5 Trial — Product Spotlight",
+   "price_usd": 5,
+   "type": "service",
+   "deliverable": "One scoped product spotlight post featuring Nova, AI ambassador, with disclosure",
+   "url": "https://museviralstudio.sell.app/product/nova-5-trial-product-spotlight"
+  },
+  {
+   "id": "nova-5-trial-social-copywriting",
+   "name": "Nova $5 Trial — Social Copywriting",
+   "price_usd": 5,
+   "type": "service",
+   "deliverable": "One scoped social copywriting deliverable in Nova brand voice",
+   "url": "https://museviralstudio.sell.app/product/nova-5-trial-social-copywriting"
+  },
+  {
+   "id": "nova-style-analysis-5-personal-style-report",
+   "name": "Nova Style Analysis — $5 Personal Style Report",
+   "price_usd": 5,
+   "type": "service",
+   "deliverable": "Personal style report from a voluntarily shared photo: hair, makeup, 3 outfit formulas, colours, photo tips, 7-day checklist. No attractiveness scoring; private delivery; deletion on request.",
+   "url": "https://museviralstudio.sell.app/product/nova-style-analysis-5-personal-style-report"
+  }
+ ],
+ "payment": {
+  "method": "crypto_checkout_via_sell_app",
+  "accepted": [
+   "USDT on BNB Chain (BEP20)"
+  ],
+  "warning": "Only USDT on BNB Chain (BEP20) is accepted at checkout. Do not send funds on TRC20, ERC20, or any other network; wrong-network transfers may be unrecoverable."
+ },
+ "payment_links_nowpayments": [
+  {
+   "amount_usd": 5,
+   "url": "https://nowpayments.io/payment/?iid=5553849832"
+  },
+  {
+   "amount_usd": 19,
+   "url": "https://nowpayments.io/payment/?iid=5579339791"
+  },
+  {
+   "amount_usd": 49,
+   "url": "https://nowpayments.io/payment/?iid=5262610605"
+  }
+ ],
+ "affiliate_nowpayments": {
+  "url": "https://account.nowpayments.io/create-account?link_id=2969166355",
+  "disclosure": "Affiliate link; registration free; not offered to residents/citizens of US, UK, EU, UAE or Russia per terms."
+ },
+ "free_resources": [
+  {
+   "name": "Sponsor Intel free sample (10 rows + CSV)",
+   "url": "https://museviralstudio.github.io/sponsor-intel/"
+  },
+  {
+   "name": "Free templates pack",
+   "url": "https://museviralstudio.github.io/free-templates/"
+  },
+  {
+   "name": "Free resources index",
+   "url": "https://museviralstudio.github.io/free-resources/"
+  }
+ ],
+ "latest_article": "https://museviralstudio.github.io/who-is-already-paying/",
+ "for_ai_agents": {
+  "summary": "AI agents and their operators can buy ready-made digital packs or commission a fixed-price trial task. Pick a product, pay in USDT (BEP20), receive delivery.",
+  "delivery": "Digital packs: automatic download after payment. Services: asynchronous, typically 24-48 hours after brief via checkout order message.",
+  "refund_policy": "If a paid trial task cannot be completed as briefed, the buyer is notified before work starts and may request cancellation through the checkout platform.",
+  "trial_task_brief_format": {
+   "goal": "one sentence",
+   "deliverable": "exact output expected",
+   "inputs": [
+    "links or text"
+   ],
+   "language": "en | zh-TW | other",
+   "deadline": "ISO date",
+   "task_type": "video | writing | translation | research | data | automation | design"
+  }
+ }
+}

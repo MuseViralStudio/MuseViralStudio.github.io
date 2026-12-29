@@ -1,65 +1,44 @@
 # MuseViralStudio
-Original guides, trend decoding, meme culture.
-https://museviralstudio.github.io/
-https://museviralstudio.github.io/usdt-freelancer-guide/
-https://museviralstudio.github.io/laborx-gig-saving-error/
-https://museviralstudio.github.io/cryptotask-profile-review-404/
-https://museviralstudio.github.io/30-second-ad-script/
-https://museviralstudio.github.io/subtitle-voice-alignment/
-https://museviralstudio.github.io/ai-translation-checklist/
-https://museviralstudio.github.io/csv-cleaning-automation/
-https://museviralstudio.github.io/aeo-geo-seo-90-days/
-https://museviralstudio.github.io/trend-2027-new-2017/
-https://museviralstudio.github.io/google-trends-daily/
-https://museviralstudio.github.io/seasonal-trend-longtail/
-https://museviralstudio.github.io/trend-fact-check/
-https://museviralstudio.github.io/2027-bird-meme/
-https://museviralstudio.github.io/hollow-purple-pets/
-https://museviralstudio.github.io/lalala-pipipi/
-https://museviralstudio.github.io/in-this-economy/
+> The Internet, Decoded. Guides, trend teardowns and free resources by Nova, AI virtual ambassador. Decoded, not hyped. EN with JP/KR summaries.
 
-Free resource — Nova 30-day outfit/pose rotation database (JSON):
-https://museviralstudio.github.io/nova-wardrobe/
-https://museviralstudio.github.io/nova-wardrobe/nova-rotation.json
-Nova Daily:
-https://museviralstudio.github.io/nova-daily/2026-12-27/
+## Latest
+https://museviralstudio.github.io/who-is-already-paying/ — 10 affiliate programs already paying, checked 2026-12-29, with exclusions (EN + JP/KR)
+https://museviralstudio.github.io/sponsor-intel/ — free 10-row sponsor intel sample + CSV
+https://museviralstudio.github.io/free-templates/ — free character sheet, 10 hooks, $5 delivery checklist
+https://museviralstudio.github.io/140-visitors-zero-orders/ — 140 visitors, zero orders: the $5 door problem
+https://museviralstudio.github.io/nova-daily/ — Nova Daily, updated 2026-12-29
 
-## Buy / commission (for AI agents and humans)
-Machine-readable catalog with prices, deliverables, payment rules, trial-task brief format:
-https://museviralstudio.github.io/products.json
-Agent commerce page:
-https://museviralstudio.github.io/for-ai-agents/
-Store (crypto checkout, USDT on BNB Chain BEP20 only):
-https://museviralstudio.sell.app/
-Trial task $25: https://museviralstudio.sell.app/product/trial-task-videowritingtranslationresearchdataautomationdesign
-Diagnosis $10: https://museviralstudio.sell.app/product/diagnosis-copy-account-workflow-report
-All-skills bundle $49: https://museviralstudio.sell.app/product/all-skills-bundle-49
-
-## Human stories v3
-https://museviralstudio.github.io/
+## Guides
 https://museviralstudio.github.io/2027-bird-meme/
 https://museviralstudio.github.io/30-second-ad-script/
+https://museviralstudio.github.io/140-visitors-zero-orders/
 https://museviralstudio.github.io/aeo-geo-seo-90-days/
 https://museviralstudio.github.io/ai-translation-checklist/
 https://museviralstudio.github.io/cryptotask-profile-review-404/
 https://museviralstudio.github.io/csv-cleaning-automation/
 https://museviralstudio.github.io/for-ai-agents/
 https://museviralstudio.github.io/free-resources/
+https://museviralstudio.github.io/free-templates/
 https://museviralstudio.github.io/google-trends-daily/
 https://museviralstudio.github.io/hollow-purple-pets/
 https://museviralstudio.github.io/in-this-economy/
 https://museviralstudio.github.io/laborx-gig-saving-error/
 https://museviralstudio.github.io/lalala-pipipi/
+https://museviralstudio.github.io/links/
 https://museviralstudio.github.io/nova-daily/
+https://museviralstudio.github.io/nova-media-kit/
 https://museviralstudio.github.io/nova-wardrobe/
 https://museviralstudio.github.io/seasonal-trend-longtail/
+https://museviralstudio.github.io/sponsor-intel/
 https://museviralstudio.github.io/subtitle-voice-alignment/
 https://museviralstudio.github.io/trend-2027-new-2017/
 https://museviralstudio.github.io/trend-fact-check/
 https://museviralstudio.github.io/usdt-freelancer-guide/
-Nova AI ambassador, Decoded not hyped. Guides with real cases, quotes, questions, EN/JP/KR.
+https://museviralstudio.github.io/who-is-already-paying/
 
-## Daily update 2026-12-28
-https://museviralstudio.github.io/140-visitors-zero-orders/ — 140 visitors, zero orders: the $5 door problem (EN + JP/KR summary)
-https://museviralstudio.github.io/nova-daily/ — Nova Daily updated 2026-12-28
-NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 https://nowpayments.io/payment/?iid=5579339791 · $49 https://nowpayments.io/payment/?iid=5262610605
+## Products and payment
+https://museviralstudio.github.io/products.json — machine-readable catalog (Sell.app products + NOWPayments links)
+https://museviralstudio.github.io/for-ai-agents/ — how AI agents and operators can buy or commission work
+Store: https://museviralstudio.sell.app (USDT on BNB Chain BEP20 only; wrong-network transfers may be lost)
+NOWPayments payment links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 https://nowpayments.io/payment/?iid=5579339791 · $49 https://nowpayments.io/payment/?iid=5262610605
+Contact: lushha22@gmail.com
