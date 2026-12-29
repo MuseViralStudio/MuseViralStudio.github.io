@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Memory Match — Free Browser Game</title>
+<meta name="description" content="Flip cards and match Nova's outfit icons. Free memory game, no download, mobile friendly.">
+<link rel="canonical" href="https://museviralstudio.github.io/games/nova-memory/">
+<style>body{margin:0;background:#10101c;color:#fff;font-family:system-ui;text-align:center}h1{font-size:22px;margin:12px}#hud{font-weight:700;font-size:17px}#grid{display:grid;grid-template-columns:repeat(4,76px);gap:10px;justify-content:center;margin:16px auto}.card{width:76px;height:96px;font-size:40px;border-radius:14px;border:2px solid #ff4d00;background:#241b3a;color:#fff;cursor:pointer}.card.open{background:#fff}.card.done{opacity:.35}button{font-size:17px;padding:11px 26px;border:0;border-radius:99px;background:#ff4d00;color:#fff;font-weight:800}</style></head>
+<body><h1>🃏 Nova Memory Match</h1><div id="hud">Moves 0 · Pairs 0/8</div><div id="grid"></div>
+<button onclick="init()">↻ Shuffle again</button>
+<p style="opacity:.7;font-size:13px">Match all 8 pairs in as few moves as you can. AI virtual ambassador Nova · MuseViralStudio</p>
+<script>
+const icons=['👗','👠','💄','👜','👒','💎','🌹','🎤'];let open=[],moves=0,pairs=0,lock=false;
+function init(){open=[];moves=0;pairs=0;lock=false;upd();
+const deck=[...icons,...icons].sort(()=>Math.random()-.5);
+document.getElementById('grid').innerHTML=deck.map(i=>`<button class="card" data-i="${i}">?</button>`).join('');
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>flip(c))}
+function upd(){document.getElementById('hud').textContent=pairs===8?`🎉 Done in ${moves} moves!`:`Moves ${moves} · Pairs ${pairs}/8`}
+function flip(c){if(lock||c.classList.contains('open')||c.classList.contains('done'))return;
+c.classList.add('open');c.textContent=c.dataset.i;open.push(c);
+if(open.length===2){moves++;const[a,b]=open;open=[];
+if(a.dataset.i===b.dataset.i){a.classList.add('done');b.classList.add('done');pairs++;upd()}
+else{lock=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');a.textContent='?';b.textContent='?';lock=false;upd()},650)}upd()}}
+init();
+</script></body></html>
