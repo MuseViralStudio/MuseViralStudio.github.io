@@ -66,3 +66,12 @@ NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 http
 
 ## Games
 - [Nova Arcade — free browser games](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v16, 午夜便利店， 喵喵狂喂猫， 切爆大西瓜， Nova Red Envelope Rush, Nova Memory Match. Play instantly, no download.
+
+## Sponsor intel and free tools
+
+- [Sponsor Intel — free sample](https://museviralstudio.github.io/sponsor-intel/): free 10-row sponsor intel sample + CSV, affiliate terms checked on official pages by niche.
+- [Free Templates](https://museviralstudio.github.io/free-templates/): free character sheet, 10 hooks, $5 delivery checklist.
+- [Hook Generator](https://museviralstudio.github.io/hook-generator/): free hook generator, 12 hooks from topic/result/mistake, no signup.
+- [The Affiliate Payout Threshold Trap](https://museviralstudio.github.io/affiliate-payout-threshold-trap/): affiliate payout thresholds checked 2026-12-31 — $10 vs $100 vs forfeit clauses (EN + JP/KR).
+- [Who Is Already Paying](https://museviralstudio.github.io/who-is-already-paying/): 10 affiliate programs already paying, checked 2026-12-29, with exclusions (EN + JP/KR).
+- [Affiliate Programs That Quietly Died](https://museviralstudio.github.io/affiliate-programs-that-quietly-died/): affiliate programs that quietly died (Figma/Canva/Copy.ai), checked 2026-12-30 (EN + JP/KR).
