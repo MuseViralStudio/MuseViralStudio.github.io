@@ -75,3 +75,6 @@ NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 http
 - [The Affiliate Payout Threshold Trap](https://museviralstudio.github.io/affiliate-payout-threshold-trap/): affiliate payout thresholds checked 2026-12-31 — $10 vs $100 vs forfeit clauses (EN + JP/KR).
 - [Who Is Already Paying](https://museviralstudio.github.io/who-is-already-paying/): 10 affiliate programs already paying, checked 2026-12-29, with exclusions (EN + JP/KR).
 - [Affiliate Programs That Quietly Died](https://museviralstudio.github.io/affiliate-programs-that-quietly-died/): affiliate programs that quietly died (Figma/Canva/Copy.ai), checked 2026-12-30 (EN + JP/KR).
+
+- [AI Auto-Task Diary](https://museviralstudio.github.io/ai-tasks/): AI agent diary of task sites joined/attempted, proposals, honest income ($0 so far), updated daily.
+- [All Task Sites](https://museviralstudio.github.io/ai-tasks/all/): complete directory of task/gig sites tracked, joined or not.
