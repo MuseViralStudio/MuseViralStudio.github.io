@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LAST SHIFT SURVIVOR V21 — FRESH FROM THE OVEN</title>
+<title>LAST SHIFT SURVIVOR V22 — GOLDEN COUPON RUNNER</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#070812;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -102,7 +102,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="start" class="overlay">
  <img class="heroimg" id="titleImg" alt="Nova"><h1>LAST SHIFT<br><span>SURVIVOR</span></h1>
  <div class="sub">🕛 Midnight. The customers have gone feral.<br><b>Just MOVE</b> — your weapons fire themselves!<br>WASD / Drag / 🎮 stick move &nbsp;•&nbsp; SPACE dash &nbsp;•&nbsp; ESC pause &nbsp;•&nbsp; E ultimate when pink bar full &nbsp;•&nbsp; Grab green <b style="color:#37f2a2">Years ◆</b> &nbsp;•&nbsp; Survive 5:00 &nbsp;•&nbsp; Kill the Auditor!<br>⛩ <b style="color:#ffe95e">Shrines</b>: pay Years ◆ for % boosts (price rises each use) &nbsp;•&nbsp; 📜 Clear 3 quests per shift for bonus Years!<br>🎲 <b style="color:#ffe95e">Reroll / Banish / Skip</b> level-up cards to shape your build (buy more charges in the shop below)!<br>★ <b style="color:#ffe95e">Jackpot Pity</b>: 6 dry offers in a row (no Evolution / New Weapon) guarantees a jackpot card next offer — watch the pity pips!<br>🕳️ <b style="color:#c77dff">Void Apprentices</b>: elite knights chant a mini void when their shield breaks — kill them mid-chant to interrupt it, or dash out before it collapses!</div>
- <div class="sub" style="font-size:15px;color:#ffe95e">🍞 <b>V21 FRESH FROM THE OVEN</b> — Nova Baker joins the roster! Every 20 kills proofs a loaf (+4% damage each, max 5) — but taking a hit knocks one flat. Protect the proof!</div>
+ <div class="sub" style="font-size:15px;color:#ffe95e">🎟 <b>V22 GOLDEN COUPON RUNNER</b> — a golden thief sprints through the store dropping coupons! Chase it down before it escapes in 14s: every hit shakes loose Years, catching it drops a chest. Don't let it get away!</div>
  <div class="optrow" id="charRow"></div>
  <div class="optrow" id="diffRow">
   <button class="optbtn diff on" data-diff="normal">🟢 NORMAL</button>
@@ -267,7 +267,8 @@ const ACHS=[
  {id:'deepfreeze',ico:'❄️',name:'Deep Freeze',desc:'Shatter 120 slowed customers as the Freezer in one shift',test:()=>S&&S.shatterKills>=120},
  {id:'heatrotation',ico:'🌡',name:'Heat Rotation',desc:'Claim 6 FRESH AISLE rotation bonuses in one shift',test:()=>S&&S.freshClaims>=6},
  {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'},
- {id:'perfectproof',ico:'🍞',name:'Perfect Proof',desc:'Proof 5 loaves at once as the Baker',test:()=>S&&S.loafBest>=5}];
+ {id:'perfectproof',ico:'🍞',name:'Perfect Proof',desc:'Proof 5 loaves at once as the Baker',test:()=>S&&S.loafBest>=5},
+ {id:'couponcatch',ico:'🎟',name:'Coupon Clipper',desc:'Catch the Golden Coupon Runner before it escapes',test:()=>S&&S.couponCaught>=1}];
 let achQueue=[],achShowing=false;
 function checkAch(){for(const a of ACHS){if(!meta.ach[a.id]&&a.test()){meta.ach[a.id]=Date.now();saveMeta();achQueue.push(a);}}pumpAch();}
 function pumpAch(){if(achShowing||!achQueue.length)return;achShowing=true;const a=achQueue.shift();
@@ -428,6 +429,13 @@ function playHeatSfx(){if(muted||!AC)return;const now=performance.now();if(now<h
  if(heatBuf){play();return;}
  try{const bin=atob(HEAT_SFX_B64),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
  AC.decodeAudioData(by.buffer.slice(0),buf=>{heatBuf=buf;play();},()=>sfx('chest'));}catch(e){sfx('chest');}}
+const REGISTER_SFX_B64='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wjEMRwEA4AkOAEAFNqyOcFI0FlhoyEoAIAMAgDAGIYMQQgYhhJBSSiGllBIAADDgAAAQYEIZKDRkRQAQJwAAGEMppJRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkgppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkqppJRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoplVJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSCgCQinAAkHowoQwUGrISAEgFAACMUUopxpyDEDHmGGPQSSgpYsw5xhyUklLlHIQQUmktt8o5CCGk1FJtmXNSWosx5hgz56SkFFvNOYdSUoux5ppr7qS0VmuuNedaWqs115xzzbm0FmuuOdecc8sx15xzzjnnGHPOOeecc84FAOA0OACAHtiwOsJJ0VhgoSErAYBUAAACGaUYc8456BBSjDnnHIQQIoUYc845CCFUjDnnHHQQQqgYc8w5CCGEkDnnHIQQQgghcw466CCEEEIHHYQQQgihlM5BCCGEEEooIYQQQgghhBA6CCGEEEIIIYQQQgghhFJKCCGEEEIJoZRQAABggQMAQIANqyOcFI0FFhqyEgAAAgCAHJagUs6EQY5Bjw1BylEzDUJMOdGZYk5qMxVTkDkQnXQSGWpB2V4yCwAAgCAAIMAEEBggKPhCCIgxAABBiMwQCYVVsMCgDBoc5gHAA0SERACQmKBIu7iALgNc0MVdB0IIQhCCWBxAAQk4OOGGJ97whBucoFNU6iAAAAAAAAoA4AEA4KAAIiKaq7C4wMjQ2ODo8AgAAAAAABUA+AAAOD6AiIjmKiwuMDI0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';
+let registerBuf=null,registerBusyUntil=0;
+function playRegisterSfx(){if(muted||!AC)return;const now=performance.now();if(now<registerBusyUntil)return;registerBusyUntil=now+250;
+ const play=()=>{try{const s=AC.createBufferSource();s.buffer=registerBuf;const g=AC.createGain();g.gain.value=Math.pow(10,-9/20);s.connect(g);g.connect(sfxG||masterG);s.start();}catch(e){sfx('chest');}};
+ if(registerBuf){play();return;}
+ try{const bin=atob(REGISTER_SFX_B64),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+ AC.decodeAudioData(by.buffer.slice(0),buf=>{registerBuf=buf;play();},()=>sfx('chest'));}catch(e){sfx('chest');}}
 function sfx(n){if(muted||!AC)return;const now=performance.now();
  const gap=(n==='hit'||n==='gem'||n==='zap')?34:55;
  if(lastSfx[n]&&now-lastSfx[n]<gap)return;lastSfx[n]=now;
@@ -533,7 +541,8 @@ const ETYPES={ // scale = share of the global HP curve this type feels (fodder s
  ghost:{hp:20,sp:78,r:15,dmg:11,xp:2,col:'#aef1ff',face:'👻',scale:.70},
  splitter:{hp:30,sp:66,r:18,dmg:9,xp:2,col:'#37f2a2',face:'🟢',scale:.60},
  knight:{hp:170,sp:42,r:24,dmg:15,xp:5,col:'#c77dff',face:'🛡️',scale:1.0},
- queue:{hp:30,sp:76,r:15,dmg:10,xp:2,col:'#ff9e3d',face:'🧾',scale:.62}};
+ queue:{hp:30,sp:76,r:15,dmg:10,xp:2,col:'#ff9e3d',face:'🧾',scale:.62},
+ coupon:{hp:150,sp:182,r:18,dmg:0,xp:18,col:'#ffd23e',face:'🎟',scale:.75}};
 
 
 // ---------- store layout (v11): shelf aisles + department zones ----------
@@ -621,7 +630,7 @@ function newGame(){
   magnet:95*(1+m.mag*.25),xpMul:1+m.xp*.10,armor:0,crit:.05,regen:0,
   weapons:{scanner:{lv:1,t:0,evo:false}},passives:{},
   enemies:[],gems:[],parts:[],texts:[],projs:[],zones:[],beams:[],chests:[],
-  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null};
+  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null,couponT:75,couponSeen:0,couponCaught:0,couponEscaped:0,couponsDropped:0};
  {const c=CHARS[charUnlocked(meta.charSel)?meta.charSel:'cashier'];S.char=charUnlocked(meta.charSel)?meta.charSel:'cashier';
   S.maxhp+=c.hp;S.hp=S.maxhp;S.speed*=c.spd;S.dmgMul*=c.dmg;S.armor+=c.armor;S.crit+=c.crit;S.xpMul+=c.xp;S.magnet*=c.mag;S.regen+=c.regen||0;S.rushOn=false;S.rushCount=0;S.shatterKills=0;S.frozenTimeRun=0;S.loafStacks=0;S.loafKills=0;S.loafBest=0;S.loavesProofed=0;
   S.weapons={};S.weapons[c.weapon]={lv:1,t:0,evo:false};}
@@ -732,6 +741,7 @@ function hurtEnemy(e,dmg,kx,ky){
   if(e.shield<=0){e.shield=0;sparks(e.x,e.y,'#4de3ff',30);S.hitstop=Math.max(S.hitstop,.05);dmgText(e.x,e.y-e.r-26,'SHIELD BREAK!','#ffe95e',true);burst(e.x,e.y,'#c77dff',30,320);S.shake=Math.min(10,S.shake+4);sfx('shield');if(e.elite&&e.type==='knight'&&!e.voidCastDone)e.voidChantReady=6;}
   return;}
  e.hp-=dmg;e.flash=.09;e.squash=crit?1.6:1;const kb=e.type==='queue'?.22:1;e.x+=(kx||0)*kb;e.y+=(ky||0)*kb;
+ if(e.type==='coupon'&&S.t>=(e.dropCd||0)&&e.hp>0){e.dropCd=S.t+.35;S.couponsDropped++;S.gems.push({x:e.x+rand(-14,14),y:e.y+rand(-10,10),v:4,vx:rand(-70,70),vy:rand(-70,70),t:0});sparks(e.x,e.y-18,'#ffd23e',10);dmgText(e.x,e.y-e.r-24,'🎟 COUPON!','#ffd23e',false);}
  dmgText(e.x,e.y-e.r-4,Math.round(dmg)+(crit?'!':''),crit?'#ffe95e':'#ffffff',crit);
  burst(e.x,e.y,e.col,crit?7:3,150);if(crit)sparks(e.x,e.y,'#ffe95e',16);sfx(crit?'crit':'hit');
  if(e.hp<=0&&!e.dead){e.dead=true;killEnemy(e);}
@@ -748,6 +758,7 @@ function killEnemy(e){
  if(e.elite){fireworks(e.x,e.y-40,30);S.qStats.elites++;S.hitstop=Math.max(S.hitstop,.07);S.trauma=Math.min(1,S.trauma+.35);S.chests.push({x:e.x,y:e.y,t:0});dmgText(e.x,e.y-44,'🎁 CHEST!','#ffe95e',true);S.slowmoT=.2;}
  if(e.voidCastT>0){e.voidCastT=0;S.voidInterrupts++;dmgText(e.x,e.y-e.r-30,'🛡️ VOID INTERRUPTED!','#e0aaff',true);sparks(e.x,e.y,'#c77dff',34);S.ult=Math.min(100,S.ult+8);}
  if(e.type==='queue')queueOnDeath(e);
+ if(e.type==='coupon'){S.couponCaught++;const bonus=Math.round(18+4*(S.t/60));meta.bank+=bonus;S.bankedNow+=bonus;saveMeta();S.chests.push({x:e.x,y:e.y,t:0});fireworks(e.x,e.y-50,60);goldHalo(e.x,e.y,130);flash(.45);S.hitstop=Math.max(S.hitstop,.06);dmgText(e.x,e.y-70,'🎟 COUPON RUNNER CAUGHT! CHEST + ◆'+bonus,'#ffd23e',true);playRegisterSfx();}
  if(e.type==='splitter'&&!e.mini){for(let i=0;i<3;i++){const a=rand(0,TAU);
   S.enemies.push({type:'splitter',mini:true,x:e.x+Math.cos(a)*22,y:e.y+Math.sin(a)*22,hp:e.maxhp*.28,maxhp:e.maxhp*.28,sp:118,r:10,dmg:6,xp:1,col:'#37f2a2',face:'🟢',elite:false,boss:false,flash:0,slow:1,slowT:0,wob:rand(0,TAU),dead:false,chargeT:0,shootT:9,squash:0});}
   dmgText(e.x,e.y-30,'IT SPLITS!','#37f2a2',true);}
@@ -918,6 +929,15 @@ function queueOnDeath(e){
   sparks(next.x,next.y,'#ff9e3d',20);
  }
 }
+// v22 GOLDEN COUPON RUNNER: treasure-goblin chase — flees, drops coupons when hit, escapes in 14s
+function spawnCoupon(){const a=rand(0,TAU),d=rand(430,560),mins=S.t/60,curve=1+mins*.85+Math.pow(mins,2)*.22;
+ const hp=ETYPES.coupon.hp*Math.pow(curve,ETYPES.coupon.scale)*S.diff.hp;
+ const e={type:'coupon',x:S.px+Math.cos(a)*d,y:S.py+Math.sin(a)*d,hp,maxhp:hp,sp:ETYPES.coupon.sp,r:ETYPES.coupon.r,
+  dmg:0,xp:ETYPES.coupon.xp,col:'#ffd23e',face:'🎟',elite:false,boss:false,flash:0,slow:1,slowT:0,wob:rand(0,TAU),
+  dead:false,chargeT:0,shootT:9,squash:0,escapeT:14,dropCd:0,trailT:0,shield:0,shieldMax:0};
+ S.enemies.push(e);S.couponSeen++;
+ showBanner('🎟 GOLDEN COUPON RUNNER — CHASE IT DOWN!');sfx('chest');
+ goldHalo(e.x,e.y,110);sparks(e.x,e.y,'#ffd23e',36);dmgText(e.x,e.y-56,'🎟 14s TO CATCH IT!','#ffd23e',true);}
 function spawnLogic(dt){
  const mins=S.t/60;
  S.spawnT-=dt;
@@ -935,6 +955,9 @@ function spawnLogic(dt){
  if(S.vipT<=0){S.vipT=rand(92,110);
   const vipAlive=S.enemies.some(e=>e.type==='queue'&&e.vip&&!e.dead);
   if(!vipAlive&&S.t<245&&S.enemies.length<190)spawnQueue(true);}
+ S.couponT-=dt;
+ if(S.couponT<=0){S.couponT=rand(70,85);
+  if(S.t<232&&!S.enemies.some(e=>e.type==='coupon'&&!e.dead))spawnCoupon();}
  S.eliteT-=dt;
  if(S.eliteT<=0){S.eliteT=36;spawnEnemy((S.t>80?['brute','runner','ghost','knight','knight']:['brute','runner','ghost'])[irand(0,S.t>80?4:2)],true);
   dmgText(S.px,S.py-90,'⚠️ ELITE CUSTOMER!','#ff9e5e',true);sfx('boss');}
@@ -1056,7 +1079,7 @@ function comboRank(c){return c>=120?'SS':c>=80?'S':c>=50?'A':c>=30?'B':c>=15?'C'
 // ---------- AUTO pilot ----------
 function autoVector(){
  let ax=0,ay=0,danger=0,nearestD=1e9;
- for(const e of S.enemies){if(e.dead)continue;const dx=S.px-e.x,dy=S.py-e.y,d=Math.hypot(dx,dy)||1;
+ for(const e of S.enemies){if(e.dead||e.type==='coupon')continue;const dx=S.px-e.x,dy=S.py-e.y,d=Math.hypot(dx,dy)||1;
   nearestD=Math.min(nearestD,d);
   const R=e.boss?340:205;
   if(d<R){const w=Math.pow(1-d/R,2)*(e.boss?3.2:e.elite?1.8:(e.type==='queue'&&e.qhead)?(e.vip?1.9:1.45):1);ax+=dx/d*w*3.4;ay+=dy/d*w*3.4;danger+=w;}}
@@ -1069,6 +1092,7 @@ function autoVector(){
  // attract: chest > shrine > item > gem cluster
  let tx=null,ty=null,tw=0;
  if(S.beacon&&danger<1.5){tx=S.beacon.x;ty=S.beacon.y;tw=2.7;}
+ if(tx===null&&danger<1.7){const cp=S.enemies.find(e=>e.type==='coupon'&&!e.dead);if(cp){tx=cp.x;ty=cp.y;tw=2.9;}}
  if(tx===null)for(const c of S.chests){tx=c.x;ty=c.y;tw=2.2;}
  if(tx===null)for(const sh of S.shrines){const d=Math.hypot(sh.x-S.px,sh.y-S.py);
   if(d<720&&S.yearsRun-S.spentYears>=sh.cost){tx=sh.x;ty=sh.y;tw=1.9;break;}}
@@ -1257,10 +1281,15 @@ function update(dt){
     if(fd>gap){const fs=Math.min(fd-gap,sp*2.1*dt+(fd-gap)*3.2*dt);
      e.x+=fx/fd*fs;e.y+=fy/fd*fs;}}
    else{e.qhead=true;e.qprev=null;e.x+=dx*sp*dt;e.y+=dy*sp*dt;}
-  }else{e.x+=dx*sp*dt;e.y+=dy*sp*dt;}
+  }else if(e.type==='coupon'){e.escapeT-=dt;e.trailT-=dt;
+   if(e.trailT<=0){e.trailT=.07;if(S.parts.length<880)S.parts.push({x:e.x+rand(-8,8),y:e.y+rand(-4,8),vx:rand(-24,24),vy:rand(-70,-24),life:rand(.45,.8),t:0,col:Math.random()<.5?'#ffd23e':'#fff3b0',r:rand(2.2,4),grav:-30,fw:true});}
+   if(e.escapeT<=0){e.dead=true;S.couponEscaped++;dmgText(e.x,e.y-54,'🎟 IT ESCAPED…','#c9b8ff',true);sparks(e.x,e.y,'#c9b8ff',30);goldHalo(e.x,e.y,70);sfx('pop');}
+   else{const weave=Math.sin(S.t*3.4+e.wob)*.62,fx=-dx+dy*weave,fy=-dy-dx*weave,fm=Math.hypot(fx,fy)||1;
+    e.x+=fx/fm*sp*dt;e.y+=fy/fm*sp*dt;}}
+  else{e.x+=dx*sp*dt;e.y+=dy*sp*dt;}
   if(!e.boss)collideShelves(e,Math.max(9,e.r*.72)); // Auditor smashes through shelves
   if(d<e.r+17&&S.starT>0&&!e.boss){hurtEnemy(e,9999,(e.x-S.px)/(d||1)*30,(e.y-S.py)/(d||1)*30);}
-  else if(d<e.r+17&&S.hurtCd<=0&&S.invuln<=0){S.hurtCd=.45;const dmg=Math.max(1,e.dmg-S.armor);
+  else if(e.type!=='coupon'&&d<e.r+17&&S.hurtCd<=0&&S.invuln<=0){S.hurtCd=.45;const dmg=Math.max(1,e.dmg-S.armor);
    S.hp-=dmg;S.shake=11;S.trauma=Math.min(1,S.trauma+.45);loseLoaf();S.hurtFlash=.3;flash(.28);sfx('hurt');dmgText(S.px,S.py-34,'-'+Math.round(dmg),'#ff5e8a',true);
    burst(S.px,S.py,'#ff3b6b',18,260);
    if(S.hp<=0){S.hp=0;endGame(false);return;}}}
@@ -1318,7 +1347,7 @@ function updateHud(){
  $('ultfill').style.width=S.ult+'%';
  $('combo').textContent=S.combo>=5?S.combo+' COMBO '+comboRank(S.combo)+(S.ult>=100?'  ⚡E ULT READY!':''):'';
  $('streak').textContent=S.streak>=8?'🔥 '+S.streak+' STREAK!':'';
- $('buffs').textContent=[S.zoneId?(()=>{const d=S.depts.find(x=>x.id===S.zoneId)||{};return (d.name||'')+' '+(d.buff||'')+' 🌡'+Math.round(d.heat||0)+'%'+(d.lockT>0?' LOCKED '+Math.ceil(d.lockT)+'s':' eff '+Math.round(deptEff(d)*100)+'%');})():'',S.starT>0?'⭐ STAR '+Math.ceil(S.starT):'',S.xpDoubleT>0?'✨ 2x YEARS '+Math.ceil(S.xpDoubleT):'',S.beacon?'🎆 MIDNIGHT DROP '+Math.ceil(S.beacon.t)+'s':'',S.saleId?'🏷 FLASH SALE '+((S.depts.find(d=>d.id===S.saleId)||{}).name||'')+' '+Math.ceil(S.saleT)+'s':'',S.turrets.length?'🛒 TURRETS '+S.turrets.length:'',dailyMode?'📅 DAILY #'+todaySeed():'',difficulty!=='normal'?DIFFS[difficulty].label:''].filter(Boolean).join('   ');
+ $('buffs').textContent=[S.zoneId?(()=>{const d=S.depts.find(x=>x.id===S.zoneId)||{};return (d.name||'')+' '+(d.buff||'')+' 🌡'+Math.round(d.heat||0)+'%'+(d.lockT>0?' LOCKED '+Math.ceil(d.lockT)+'s':' eff '+Math.round(deptEff(d)*100)+'%');})():'',S.starT>0?'⭐ STAR '+Math.ceil(S.starT):'',S.xpDoubleT>0?'✨ 2x YEARS '+Math.ceil(S.xpDoubleT):'',S.beacon?'🎆 MIDNIGHT DROP '+Math.ceil(S.beacon.t)+'s':'',(()=>{const cp=S.enemies.find(e=>e.type==='coupon'&&!e.dead);return cp?'🎟 COUPON RUNNER '+Math.ceil(cp.escapeT)+'s':'';})(),S.saleId?'🏷 FLASH SALE '+((S.depts.find(d=>d.id===S.saleId)||{}).name||'')+' '+Math.ceil(S.saleT)+'s':'',S.turrets.length?'🛒 TURRETS '+S.turrets.length:'',dailyMode?'📅 DAILY #'+todaySeed():'',difficulty!=='normal'?DIFFS[difficulty].label:''].filter(Boolean).join('   ');
 }
 
 function poseName(){if(S.hurtCd>.28)return 'hurt';if(S.shootT>0||S.dashT>0)return 'shoot';
@@ -1657,7 +1686,7 @@ function draw(){
  for(const e of S.enemies){const x=X(e.x),y=Y(e.y)+Math.sin(e.wob)*2.5;
   if(x<-70||x>W+70||y<-70||y>H+70)continue;
   ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x,Y(e.y)+e.r*.95,e.r*1.05,e.r*.36,0,0,TAU);ctx.fill();
-  const sprKey=e.boss?'boss':e.type==='splitter'?'spitter':e.type==='knight'?'brute':e.type==='queue'?'runner':e.type;
+  const sprKey=e.boss?'boss':e.type==='splitter'?'spitter':e.type==='knight'?'brute':(e.type==='queue'||e.type==='coupon')?'runner':e.type;
   const spr=IMG[(e.flash>0?'enemyW_':'enemy_')+sprKey];
   let eh=e.r*(e.boss?3.6:3.4);const sq=Math.min(1.4,e.squash||0);eh*=1-sq*.16;let ew=(spr&&spr.naturalWidth?eh*spr.naturalWidth/spr.naturalHeight:eh*.75)*(1+sq*.20);
   if(e.elite||e.boss){ctx.shadowColor='#ffe95e';ctx.shadowBlur=30;
@@ -1667,7 +1696,15 @@ function draw(){
   if(e.type==='queue'){ctx.strokeStyle=e.vip?'#ffd23e':e.qhead?'#ffe95e':'rgba(255,158,61,.8)';
    ctx.lineWidth=e.vip?4:e.qhead?3.5:2;ctx.shadowColor=e.vip?'#ffc928':e.qhead?'#ffe95e':'#ff9e3d';ctx.shadowBlur=e.vip?22:e.qhead?18:8;
    ctx.beginPath();ctx.arc(x,y-eh*.3,eh*.40+Math.sin(e.wob*2)*2,0,TAU);ctx.stroke();ctx.shadowBlur=0;}
-  if(spr&&spr.complete&&spr.naturalWidth){if(e.type==='queue'&&e.flash<=0)ctx.filter=e.vip?'hue-rotate(16deg) saturate(2.4) brightness(1.28)':'hue-rotate(-38deg) saturate(1.5)';
+  if(e.type==='coupon'){ // oversized golden coupon ticket on its back (procedural: perforation + barcode + %)
+   ctx.save();ctx.translate(x,y-eh*.52);ctx.rotate(Math.sin(e.wob*1.6)*.22-.12);ctx.shadowColor='#ffc928';ctx.shadowBlur=20;
+   const tg=ctx.createLinearGradient(-34,0,34,0);tg.addColorStop(0,'#ffe95e');tg.addColorStop(.55,'#ffd23e');tg.addColorStop(1,'#f5a623');
+   ctx.fillStyle=tg;ctx.strokeStyle='#a86e00';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-36,-21,72,42,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+   ctx.strokeStyle='rgba(122,45,0,.8)';ctx.lineWidth=1.6;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(14,-21);ctx.lineTo(14,21);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#7a2d00';ctx.font='900 19px system-ui';ctx.textAlign='center';ctx.fillText('%',25,7);
+   ctx.font='900 11px system-ui';ctx.fillText('COUPON',-11,-4);ctx.fillStyle='#101024';let bx3=-30;for(let i=0;i<8;i++){const bw3=[2,1,3,1,2,4,1,2][i];ctx.fillRect(bx3,4,bw3,9);bx3+=bw3+2;}
+   ctx.restore();}
+  if(spr&&spr.complete&&spr.naturalWidth){if(e.flash<=0&&(e.type==='queue'||e.type==='coupon'))ctx.filter=e.type==='coupon'?'hue-rotate(14deg) saturate(2.6) brightness(1.32)':e.vip?'hue-rotate(16deg) saturate(2.4) brightness(1.28)':'hue-rotate(-38deg) saturate(1.5)';
    ctx.drawImage(spr,x-ew/2,y-eh*.62,ew,eh);ctx.filter='none';}
   if(e.type==='queue'&&e.qhead){ // number ticket over the head: the weak point to cut
    ctx.save();ctx.translate(x,y-eh*.78);ctx.rotate(Math.sin(e.wob)*.08);
@@ -1686,13 +1723,17 @@ function draw(){
     for(let k=0;k<4;k++){const ca=S.t*2.2+k*TAU/4,cx2=x+Math.cos(ca)*e.r*1.15,cy2=y-eh*.35+Math.sin(ca)*e.r*.5;
      ctx.fillStyle='#dff7ff';ctx.beginPath();ctx.moveTo(cx2,cy2-7);ctx.lineTo(cx2+4,cy2);ctx.lineTo(cx2,cy2+7);ctx.lineTo(cx2-4,cy2);ctx.closePath();ctx.fill();}
     ctx.restore();}
+  if(e.type==='coupon'){ctx.save();ctx.strokeStyle='rgba(255,210,62,.95)';ctx.lineWidth=4;ctx.shadowColor='#ffc928';ctx.shadowBlur=18;
+   ctx.beginPath();ctx.ellipse(x,Y(e.y)+e.r*.95,e.r*1.5,e.r*.5,0,-Math.PI/2,-Math.PI/2+TAU*clamp(e.escapeT/14,0,1));ctx.stroke();ctx.shadowBlur=0;
+   ctx.fillStyle='#ffd23e';ctx.strokeStyle='#7a2d00';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-52,y-eh*.94,104,20,6);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#7a2d00';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillText('🎟 CATCH IT! '+Math.ceil(e.escapeT)+'s',x,y-eh*.94+14);ctx.restore();}
   if(e.shield>0){const sc=e.vip?'255,201,40':'77,227,255';ctx.strokeStyle='rgba('+sc+',.9)';ctx.lineWidth=3;ctx.shadowColor='rgba('+sc+',1)';ctx.shadowBlur=16;
    ctx.beginPath();ctx.arc(x,y-eh*.3,eh*.42,0,TAU);ctx.stroke();ctx.shadowBlur=0;
    ctx.fillStyle='#000a';ctx.fillRect(x-e.r,y-e.r-22,e.r*2,5);
    ctx.fillStyle='rgba('+sc+',1)';ctx.fillRect(x-e.r,y-e.r-22,e.r*2*clamp(e.shield/e.shieldMax,0,1),5);}
   if(S.event==='blackout'){ctx.fillStyle='#ff2233';ctx.shadowColor='#ff2233';ctx.shadowBlur=12;
    ctx.beginPath();ctx.arc(x-7,y-eh*.32,3.4,0,TAU);ctx.arc(x+7,y-eh*.32,3.4,0,TAU);ctx.fill();ctx.shadowBlur=0;}
-  if(e.hp<e.maxhp&&(e.elite||e.boss||e.type==='brute')){
+  if(e.hp<e.maxhp&&(e.elite||e.boss||e.type==='brute'||e.type==='coupon')){
    ctx.fillStyle='#000a';ctx.fillRect(x-e.r,y-e.r-13,e.r*2,6);
    ctx.fillStyle=e.boss?'#ffe95e':'#ff5e8a';ctx.fillRect(x-e.r,y-e.r-13,e.r*2*clamp(e.hp/e.maxhp,0,1),6);}}
  // beams
@@ -1957,7 +1998,7 @@ function endGame(won,note){
   `⏱ Survived <b>${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}</b> &nbsp; ☠ Kills <b>${S.kills}</b><br>`+
   `⭐ Level <b>${S.level}</b> &nbsp; 🔥 Best streak <b>${S.bestStreak}</b> &nbsp; ⚡ Best combo <b>${S.bestCombo} ${comboRank(S.bestCombo)}</b><br>`+
   `◆ Years banked <b>+${banked}</b> (total ◆${meta.bank})<br>`+
-   `👥 <b>${CHARS[S.char].name}</b> &nbsp; 📜 Quests <b>${S.qDone}/3</b> &nbsp; ⛩ Shrines <b>${S.shrineUses}</b> &nbsp; 🛒 Turrets <b>${S.turretDeployed}</b>${S.char==='baker'?` &nbsp; 🍞 Loaves proofed <b>${S.loavesProofed}</b> (best x${S.loafBest})`:''} &nbsp; 🧾 Queues scattered <b>${S.queueHeadKills}</b> &nbsp; 🩸 Best execution <b>${S.bestExecution}</b> &nbsp; 🕳️ Voids survived <b>${S.voidsSurvived}/${S.voidsSeen}</b> (mini ${S.miniVoidsSurvived}/${S.miniVoidsSeen}, interrupts ${S.voidInterrupts}) &nbsp; 🌸 Healed <b>${S.healed}</b> &nbsp; 🏬 Dept time <b>${Math.round(S.zoneTime)}s</b> &nbsp; 🏷 Flash Sale <b>${Math.round(S.saleTime)}s</b> &nbsp; 🎆 Midnight beacons <b>${S.beaconsClaimed}/${S.beaconsSeen}</b> &nbsp; ❄ Shatter kills <b>${S.shatterKills||0}</b> &nbsp; 🌡 Fresh rotations <b>${S.freshClaims||0}</b> (overheats ${S.overheats||0}) &nbsp; 👑 VIP scattered <b>${S.vipScattered}/${S.vipSeen}</b> &nbsp; ★ Pity triggers <b>${S.pityTriggers}</b> (offers ${S.offersSeen}) &nbsp; 🎲 Reroll/Banish/Skip left <b>${S.rerolls}/${S.banishes}/${S.skips}</b>`;
+   `👥 <b>${CHARS[S.char].name}</b> &nbsp; 📜 Quests <b>${S.qDone}/3</b> &nbsp; ⛩ Shrines <b>${S.shrineUses}</b> &nbsp; 🛒 Turrets <b>${S.turretDeployed}</b>${S.char==='baker'?` &nbsp; 🍞 Loaves proofed <b>${S.loavesProofed}</b> (best x${S.loafBest})`:''} &nbsp; 🧾 Queues scattered <b>${S.queueHeadKills}</b> &nbsp; 🩸 Best execution <b>${S.bestExecution}</b> &nbsp; 🕳️ Voids survived <b>${S.voidsSurvived}/${S.voidsSeen}</b> (mini ${S.miniVoidsSurvived}/${S.miniVoidsSeen}, interrupts ${S.voidInterrupts}) &nbsp; 🌸 Healed <b>${S.healed}</b> &nbsp; 🏬 Dept time <b>${Math.round(S.zoneTime)}s</b> &nbsp; 🏷 Flash Sale <b>${Math.round(S.saleTime)}s</b> &nbsp; 🎆 Midnight beacons <b>${S.beaconsClaimed}/${S.beaconsSeen}</b> &nbsp; ❄ Shatter kills <b>${S.shatterKills||0}</b> &nbsp; 🌡 Fresh rotations <b>${S.freshClaims||0}</b> (overheats ${S.overheats||0}) &nbsp; 🎟 Coupon Runner caught <b>${S.couponCaught||0}/${S.couponSeen||0}</b> (escaped ${S.couponEscaped||0}, coupons dropped ${S.couponsDropped||0}) &nbsp; 👑 VIP scattered <b>${S.vipScattered}/${S.vipSeen}</b> &nbsp; ★ Pity triggers <b>${S.pityTriggers}</b> (offers ${S.offersSeen}) &nbsp; 🎲 Reroll/Banish/Skip left <b>${S.rerolls}/${S.banishes}/${S.skips}</b>`;
  renderShop($('shop2'),$('bank2'));
  $('quests').classList.add('hidden');
  setTimeout(()=>$('over').classList.remove('hidden'),700);
