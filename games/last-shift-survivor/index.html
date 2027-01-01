@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LAST SHIFT SURVIVOR V20 — SHIFT CARD</title>
+<title>LAST SHIFT SURVIVOR V21 — FRESH FROM THE OVEN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#070812;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -59,11 +59,11 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 #quests .qbar{height:5px;background:#2a2a4a;border-radius:3px;overflow:hidden;margin:1px 0 4px}
 #quests .qfill{height:100%;background:linear-gradient(90deg,#ffe95e,#ff9e3d)}
 #quests .qdone{color:#37f2a2}
-.charcard{width:min(210px,42vw);background:linear-gradient(160deg,rgba(60,60,110,.55),rgba(18,18,40,.78));backdrop-filter:blur(12px);border:3px solid #5a6cff;border-radius:16px;padding:10px 8px;cursor:pointer;color:#fff;font-family:inherit;transition:transform .1s}
-.charcard:hover{transform:translateY(-4px)}
-.charcard.sel{border-color:#ffe95e;box-shadow:0 0 26px #ffe95e88}
+.charcard{position:relative;width:min(196px,42vw);background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(165deg,rgba(64,64,122,.62),rgba(14,14,36,.88));backdrop-filter:blur(12px);border:3px solid #5a6cff;border-radius:20px;padding:12px 9px 10px;cursor:pointer;color:#fff;font-family:inherit;transition:transform .14s,box-shadow .14s;overflow:hidden}.charcard::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform .5s;pointer-events:none}.charcard:hover::before{transform:translateX(120%)}
+.charcard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.charcard.sel{border-color:#ffe95e;box-shadow:0 0 0 2px #ffe95e55,0 0 34px #ffe95e99,0 18px 36px rgba(0,0,0,.55)}
 .charcard.locked{opacity:.62}
-.charcard img{height:92px;pointer-events:none}
+.charcard img{height:98px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 .charcard h3{font-size:16px;margin:4px 0 2px}
 .charcard p{font-size:12.5px;color:#dbe9ff;line-height:1.45}
 .charcard .lock{color:#ffe95e;font-weight:900}
@@ -102,7 +102,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="start" class="overlay">
  <img class="heroimg" id="titleImg" alt="Nova"><h1>LAST SHIFT<br><span>SURVIVOR</span></h1>
  <div class="sub">🕛 Midnight. The customers have gone feral.<br><b>Just MOVE</b> — your weapons fire themselves!<br>WASD / Drag / 🎮 stick move &nbsp;•&nbsp; SPACE dash &nbsp;•&nbsp; ESC pause &nbsp;•&nbsp; E ultimate when pink bar full &nbsp;•&nbsp; Grab green <b style="color:#37f2a2">Years ◆</b> &nbsp;•&nbsp; Survive 5:00 &nbsp;•&nbsp; Kill the Auditor!<br>⛩ <b style="color:#ffe95e">Shrines</b>: pay Years ◆ for % boosts (price rises each use) &nbsp;•&nbsp; 📜 Clear 3 quests per shift for bonus Years!<br>🎲 <b style="color:#ffe95e">Reroll / Banish / Skip</b> level-up cards to shape your build (buy more charges in the shop below)!<br>★ <b style="color:#ffe95e">Jackpot Pity</b>: 6 dry offers in a row (no Evolution / New Weapon) guarantees a jackpot card next offer — watch the pity pips!<br>🕳️ <b style="color:#c77dff">Void Apprentices</b>: elite knights chant a mini void when their shield breaks — kill them mid-chant to interrupt it, or dash out before it collapses!</div>
- <div class="sub" style="font-size:15px;color:#ffe95e">🪪 <b>V20 SHIFT CARD</b> — every shift now ends with an S–D grade and a downloadable share card. How close were you to the next grade?</div>
+ <div class="sub" style="font-size:15px;color:#ffe95e">🍞 <b>V21 FRESH FROM THE OVEN</b> — Nova Baker joins the roster! Every 20 kills proofs a loaf (+4% damage each, max 5) — but taking a hit knocks one flat. Protect the proof!</div>
  <div class="optrow" id="charRow"></div>
  <div class="optrow" id="diffRow">
   <button class="optbtn diff on" data-diff="normal">🟢 NORMAL</button>
@@ -164,7 +164,7 @@ let meta;try{meta=JSON.parse(localStorage.getItem('lss_meta'))||null;}catch(e){m
 if(!meta)meta={bank:0,up:{hp:0,dmg:0,spd:0,mag:0,xp:0}};
 meta.ach=meta.ach||{};meta.stats=meta.stats||{kills:0,wins:0,runs:0};
 meta.settings=Object.assign({music:62,sfx:95},meta.settings||{});
-meta.chars=meta.chars||{};meta.charSel=meta.charSel||'cashier';meta.charsPlayed=meta.charsPlayed||{};meta.stats.frozenTime=meta.stats.frozenTime||0;
+meta.chars=meta.chars||{};meta.charSel=meta.charSel||'cashier';meta.charsPlayed=meta.charsPlayed||{};meta.stats.frozenTime=meta.stats.frozenTime||0;meta.stats.deliTime=meta.stats.deliTime||0;
 function saveMeta(){try{localStorage.setItem('lss_meta',JSON.stringify(meta));}catch(e){}}
 const META_DEFS=[
  {id:'hp',ico:'❤️',name:'+15 Max HP',cost:l=>30+l*30},
@@ -206,7 +206,11 @@ const CHARS={
  freezer:{name:'NOVA · FREEZER',weapon:'freezer',col:'#aef1ff',filter:'hue-rotate(165deg) saturate(.85) brightness(1.22)',
   desc:'Freezer Aura start. +20 HP, +1 armor, -4% speed. DEEP FREEZE: slowed customers take +25% SHATTER damage — chill them, then crack them.',
   hp:20,spd:.96,dmg:1,armor:1,crit:.02,xp:0,mag:1,price:600,
-  mile:()=>(meta.stats.frozenTime||0)>=120,mileTxt:'120s total in the Frozen Aisle'}};
+  mile:()=>(meta.stats.frozenTime||0)>=120,mileTxt:'120s total in the Frozen Aisle'},
+ baker:{name:'NOVA · BAKER',weapon:'popcorn',col:'#ffb703',filter:'sepia(.38) hue-rotate(-24deg) saturate(1.9) brightness(1.12)',
+  desc:'Microwave Popcorn Bomb start. +25 HP, +1 armor, -2% speed. PROOFING DOUGH: every 20 kills proofs a loaf (+4% damage each, max 5) — taking a hit knocks one flat.',
+  hp:25,spd:.98,dmg:1,armor:1,crit:.02,xp:0,mag:1,price:750,
+  mile:()=>(meta.stats.deliTime||0)>=120,mileTxt:'120s total in the Hot Deli'}};
 function charUnlocked(id){const c=CHARS[id];return c.price===0||!!meta.chars[id]||(c.mile&&c.mile());}
 function renderChars(){
  const row=$('charRow');if(!row)return;row.innerHTML='';
@@ -249,7 +253,7 @@ const ACHS=[
  {id:'shrine10',ico:'🙏',name:'Shrine Regular',desc:'Use 10 shrines in one shift',test:()=>S&&S.qStats.shrines>=10},
  {id:'corrector',ico:'🎲',name:'Decision Corrector',desc:'Reroll, Banish and Skip in one shift',test:()=>S&&S.usedReroll&&S.usedBanish&&S.usedSkip},
  {id:'turret10',ico:'🛒',name:'Self-Service Empire',desc:'Deploy 10 self-checkout turrets in one shift',test:()=>S&&S.turretDeployed>=10},
- {id:'roster',ico:'👥',name:'Full Roster',desc:'Play a shift as all 5 characters',test:()=>Object.keys(meta.charsPlayed||{}).length>=5},
+ {id:'roster',ico:'👥',name:'Full Roster',desc:'Play a shift as all 6 characters',test:()=>Object.keys(meta.charsPlayed||{}).length>=6},
  {id:'linecutter',ico:'🧾',name:'Line Cutter',desc:'Scatter a Queue Dragon by killing its head',test:()=>S&&S.queueHeadKills>=1},
  {id:'execution',ico:'🩸',name:'Crimson Execution',desc:'Execute 25 customers with one ultimate',test:()=>S&&S.bestExecution>=25},
  {id:'voidwalker',ico:'🕳️',name:'Void Walker',desc:'Survive 2 Auditor void orbs',test:()=>S&&S.voidsSurvived>=2},
@@ -262,7 +266,8 @@ const ACHS=[
  {id:'midnight',ico:'🎆',name:'Happy New Year!',desc:'Claim 2 Midnight Countdown beacons in one shift',test:()=>S&&S.beaconsClaimed>=2},
  {id:'deepfreeze',ico:'❄️',name:'Deep Freeze',desc:'Shatter 120 slowed customers as the Freezer in one shift',test:()=>S&&S.shatterKills>=120},
  {id:'heatrotation',ico:'🌡',name:'Heat Rotation',desc:'Claim 6 FRESH AISLE rotation bonuses in one shift',test:()=>S&&S.freshClaims>=6},
- {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'}];
+ {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'},
+ {id:'perfectproof',ico:'🍞',name:'Perfect Proof',desc:'Proof 5 loaves at once as the Baker',test:()=>S&&S.loafBest>=5}];
 let achQueue=[],achShowing=false;
 function checkAch(){for(const a of ACHS){if(!meta.ach[a.id]&&a.test()){meta.ach[a.id]=Date.now();saveMeta();achQueue.push(a);}}pumpAch();}
 function pumpAch(){if(achShowing||!achQueue.length)return;achShowing=true;const a=achQueue.shift();
@@ -597,7 +602,7 @@ function updateDepartments(dt){
   if(cur.lockT<=0&&cur.heat<25&&S.t>8&&S.freshCd<=0){S.freshCd=12;S.freshClaims++;S.ult=Math.min(100,S.ult+4);
    dmgText(S.px,S.py-112,'🌡 FRESH AISLE +4 ULT ('+S.freshClaims+')','#37f2a2',true);burst(S.px,S.py,'#37f2a2',26,300);goldHalo(S.px,S.py,90);checkAch();}}
  if(!cur)S._lastZoneId=null;
- if(cur){S.zoneTime+=dt;if(cur.id==='frozen'){meta.stats.frozenTime=(meta.stats.frozenTime||0)+dt;S.frozenTimeRun=(S.frozenTimeRun||0)+dt;if(Math.floor(meta.stats.frozenTime)!==Math.floor(meta.stats.frozenTime-dt))saveMeta();}
+ if(cur){S.zoneTime+=dt;if(cur.id==='frozen'){meta.stats.frozenTime=(meta.stats.frozenTime||0)+dt;S.frozenTimeRun=(S.frozenTimeRun||0)+dt;if(Math.floor(meta.stats.frozenTime)!==Math.floor(meta.stats.frozenTime-dt))saveMeta();} if(cur.id==='deli'){meta.stats.deliTime=(meta.stats.deliTime||0)+dt;if(Math.floor(meta.stats.deliTime)!==Math.floor(meta.stats.deliTime-dt))saveMeta();}
   const onSale=S.saleId===cur.id;
    if(onSale&&cur.lockT<=0){S.saleTime+=dt;S.saleBankT+=dt;
     if(S.saleBankT>=5){S.saleBankT-=5;meta.bank+=1;S.bankedNow+=1;saveMeta();dmgText(S.px,S.py-96,'🏷 SALE BONUS ◆+1','#ffe95e',true);}
@@ -618,7 +623,7 @@ function newGame(){
   enemies:[],gems:[],parts:[],texts:[],projs:[],zones:[],beams:[],chests:[],
   spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null};
  {const c=CHARS[charUnlocked(meta.charSel)?meta.charSel:'cashier'];S.char=charUnlocked(meta.charSel)?meta.charSel:'cashier';
-  S.maxhp+=c.hp;S.hp=S.maxhp;S.speed*=c.spd;S.dmgMul*=c.dmg;S.armor+=c.armor;S.crit+=c.crit;S.xpMul+=c.xp;S.magnet*=c.mag;S.regen+=c.regen||0;S.rushOn=false;S.rushCount=0;S.shatterKills=0;S.frozenTimeRun=0;
+  S.maxhp+=c.hp;S.hp=S.maxhp;S.speed*=c.spd;S.dmgMul*=c.dmg;S.armor+=c.armor;S.crit+=c.crit;S.xpMul+=c.xp;S.magnet*=c.mag;S.regen+=c.regen||0;S.rushOn=false;S.rushCount=0;S.shatterKills=0;S.frozenTimeRun=0;S.loafStacks=0;S.loafKills=0;S.loafBest=0;S.loavesProofed=0;
   S.weapons={};S.weapons[c.weapon]={lv:1,t:0,evo:false};}
  spawnRng=dailyMode?mulberry32(todaySeed()):null;
  initLayout();initQuests();
@@ -720,6 +725,7 @@ function updateVoids(dt){if(S.miniVoidCd>0)S.miniVoidCd-=dt;for(const v of S.voi
 function hurtEnemy(e,dmg,kx,ky){
  if(S.zoneId==='frozen')dmg*=1+((S.saleId==='frozen'?.45:.20)*deptEff(deptById('frozen'))); // v19 heat fades the buff
  if(S.char==='freezer'&&e.slowT>0&&e.slow<1)dmg*=1.25; // DEEP FREEZE shatter bonus
+ if(S.char==='baker'&&S.loafStacks>0)dmg*=1+.04*S.loafStacks; // v21 PROOFING DOUGH
  const crit=Math.random()<S.crit;if(crit)dmg*=2.2;
  if(e.shield>0){e.shield-=dmg;e.flash=.09;e.x+=(kx||0)*.3;e.y+=(ky||0)*.3;
   dmgText(e.x,e.y-e.r-4,'🛡️'+Math.round(dmg),'#4de3ff',crit);burst(e.x,e.y,'#4de3ff',4,160);sfx('hit');
@@ -732,7 +738,9 @@ function hurtEnemy(e,dmg,kx,ky){
 }
 function killEnemy(e){
  if(S.char==='freezer'&&e.slowT>0&&e.slow<1){S.shatterKills++;burst(e.x,e.y,'#aef1ff',14,300);sparks(e.x,e.y,'#4de3ff',10);if(S.shatterKills%25===0)dmgText(e.x,e.y-52,'❄ SHATTER x'+S.shatterKills,'#aef1ff',true);}
- S.kills++;S.combo++;S.comboT=3;S.bestCombo=Math.max(S.bestCombo,S.combo);S.ult=Math.min(100,S.ult+(e.elite?14:1.1));S.streak++;S.streakT=2.2;S.bestStreak=Math.max(S.bestStreak,S.streak);
+ S.kills++;
+ if(S.char==='baker'){S.loafKills++;if(S.loafKills>=20){S.loafKills=0;if(S.loafStacks<5){S.loafStacks++;S.loavesProofed++;S.loafBest=Math.max(S.loafBest,S.loafStacks);dmgText(S.px,S.py-96,'🍞 LOAF PROOFED x'+S.loafStacks+' (+'+(S.loafStacks*4)+'% DMG)','#ffb703',true);burst(S.px,S.py-30,'#ffb703',26,280);goldHalo(S.px,S.py,76);sfx('pop');checkAch();}}}
+ S.combo++;S.comboT=3;S.bestCombo=Math.max(S.bestCombo,S.combo);S.ult=Math.min(100,S.ult+(e.elite?14:1.1));S.streak++;S.streakT=2.2;S.bestStreak=Math.max(S.bestStreak,S.streak);
  burst(e.x,e.y,e.col,e.elite?46:16,e.elite?340:230);burst(e.x,e.y,'#37f2a2',6,180);
  S.shake=Math.min(9,S.shake+(e.elite?7:1.1));sfx('kill');
  const totalXp=e.xp*(S.event==='sale'?2:1),n=Math.min(10,Math.max(1,Math.round(totalXp/3)));
@@ -1151,8 +1159,9 @@ function updateShrines(dt){S.shrineT-=dt;
     goldHalo(S.px,S.py,86);flash(.45);S.hitstop=Math.max(S.hitstop,.05);S.trauma=Math.min(1,S.trauma+.3);sfx('ult');checkAch();}
    else{sh.cd=1.4;dmgText(sh.x,sh.y-120,'NEED ◆'+sh.cost+' YEARS','#ff5e8a',true);sfx('hurt');}}}
  S.shrines=S.shrines.filter(s=>!s.done&&s.t<s.life);}
+function loseLoaf(){if(S.char==='baker'&&S.loafStacks>0){S.loafStacks--;dmgText(S.px,S.py-72,'🍞 LOAF KNOCKED FLAT ('+S.loafStacks+' left)','#ff9e5e',true);burst(S.px,S.py-24,'#d98a3d',16,220);}}
 function hurtPlayer(dmg){if(S.invuln>0||S.hurtCd>0||S.over)return false;
- S.hurtCd=.45;dmg=Math.max(1,dmg-S.armor);S.hp-=dmg;S.shake=11;S.trauma=Math.min(1,S.trauma+.45);
+ S.hurtCd=.45;dmg=Math.max(1,dmg-S.armor);S.hp-=dmg;S.shake=11;S.trauma=Math.min(1,S.trauma+.45);loseLoaf();
  S.hurtFlash=.3;flash(.28);sfx('hurt');dmgText(S.px,S.py-34,'-'+Math.round(dmg),'#ff5e8a',true);
  burst(S.px,S.py,'#ff3b6b',18,260);
  if(S.hp<=0){S.hp=0;endGame(false);}return true;}
@@ -1252,7 +1261,7 @@ function update(dt){
   if(!e.boss)collideShelves(e,Math.max(9,e.r*.72)); // Auditor smashes through shelves
   if(d<e.r+17&&S.starT>0&&!e.boss){hurtEnemy(e,9999,(e.x-S.px)/(d||1)*30,(e.y-S.py)/(d||1)*30);}
   else if(d<e.r+17&&S.hurtCd<=0&&S.invuln<=0){S.hurtCd=.45;const dmg=Math.max(1,e.dmg-S.armor);
-   S.hp-=dmg;S.shake=11;S.trauma=Math.min(1,S.trauma+.45);S.hurtFlash=.3;flash(.28);sfx('hurt');dmgText(S.px,S.py-34,'-'+Math.round(dmg),'#ff5e8a',true);
+   S.hp-=dmg;S.shake=11;S.trauma=Math.min(1,S.trauma+.45);loseLoaf();S.hurtFlash=.3;flash(.28);sfx('hurt');dmgText(S.px,S.py-34,'-'+Math.round(dmg),'#ff5e8a',true);
    burst(S.px,S.py,'#ff3b6b',18,260);
    if(S.hp<=0){S.hp=0;endGame(false);return;}}}
  S.enemies=S.enemies.filter(e=>!e.dead);
@@ -1721,6 +1730,13 @@ function draw(){
     ctx.shadowColor='#4de3ff';ctx.shadowBlur=14;ctx.fillStyle='rgba(223,247,255,.92)';ctx.strokeStyle='#4de3ff';ctx.lineWidth=1.4;
     ctx.beginPath();ctx.moveTo(cx2,cy2-sz2);ctx.lineTo(cx2+sz2*.45,cy2);ctx.lineTo(cx2,cy2+sz2);ctx.lineTo(cx2-sz2*.45,cy2);ctx.closePath();ctx.fill();ctx.stroke();}
    ctx.restore();}
+ if(S.char==='baker'&&S.loafStacks>0){ // v21 proofing loaves orbit Nova (procedural, steam wisps)
+  for(let k=0;k<S.loafStacks;k++){const la=S.t*1.7+k*TAU/Math.max(1,S.loafStacks),lx=px+Math.cos(la)*52,ly=py-18+Math.sin(la)*24+Math.sin(S.t*3.2+k*1.7)*3;
+   ctx.save();ctx.translate(lx,ly);ctx.rotate(Math.sin(la)*.25);ctx.shadowColor='#ffb703';ctx.shadowBlur=14;
+   const lg=ctx.createLinearGradient(0,-10,0,10);lg.addColorStop(0,'#ffd98a');lg.addColorStop(.55,'#e8a33d');lg.addColorStop(1,'#a85f14');
+   ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,0,17,10,0,0,TAU);ctx.fill();ctx.shadowBlur=0;
+   ctx.strokeStyle='rgba(120,62,8,.85)';ctx.lineWidth=2;for(let q=-1;q<=1;q++){ctx.beginPath();ctx.moveTo(q*7-3,-6);ctx.lineTo(q*7+3,2);ctx.stroke();}
+   ctx.strokeStyle='rgba(255,244,214,.75)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-4,-14);ctx.quadraticCurveTo(-7,-20,-3,-25);ctx.moveTo(4,-14);ctx.quadraticCurveTo(1,-20,5,-25);ctx.stroke();ctx.restore();}}
  if(S.invuln>0){ctx.strokeStyle='#4de3ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,42,0,TAU);ctx.stroke();}
  // ATM orbiting bills
  if(S.weapons.atm){const lv=S.weapons.atm.lv,evo=S.weapons.atm.evo,R=(104+lv*13)*(evo?1.45:1),n=3+lv+(evo?5:0);
@@ -1941,7 +1957,7 @@ function endGame(won,note){
   `⏱ Survived <b>${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}</b> &nbsp; ☠ Kills <b>${S.kills}</b><br>`+
   `⭐ Level <b>${S.level}</b> &nbsp; 🔥 Best streak <b>${S.bestStreak}</b> &nbsp; ⚡ Best combo <b>${S.bestCombo} ${comboRank(S.bestCombo)}</b><br>`+
   `◆ Years banked <b>+${banked}</b> (total ◆${meta.bank})<br>`+
-   `👥 <b>${CHARS[S.char].name}</b> &nbsp; 📜 Quests <b>${S.qDone}/3</b> &nbsp; ⛩ Shrines <b>${S.shrineUses}</b> &nbsp; 🛒 Turrets <b>${S.turretDeployed}</b> &nbsp; 🧾 Queues scattered <b>${S.queueHeadKills}</b> &nbsp; 🩸 Best execution <b>${S.bestExecution}</b> &nbsp; 🕳️ Voids survived <b>${S.voidsSurvived}/${S.voidsSeen}</b> (mini ${S.miniVoidsSurvived}/${S.miniVoidsSeen}, interrupts ${S.voidInterrupts}) &nbsp; 🌸 Healed <b>${S.healed}</b> &nbsp; 🏬 Dept time <b>${Math.round(S.zoneTime)}s</b> &nbsp; 🏷 Flash Sale <b>${Math.round(S.saleTime)}s</b> &nbsp; 🎆 Midnight beacons <b>${S.beaconsClaimed}/${S.beaconsSeen}</b> &nbsp; ❄ Shatter kills <b>${S.shatterKills||0}</b> &nbsp; 🌡 Fresh rotations <b>${S.freshClaims||0}</b> (overheats ${S.overheats||0}) &nbsp; 👑 VIP scattered <b>${S.vipScattered}/${S.vipSeen}</b> &nbsp; ★ Pity triggers <b>${S.pityTriggers}</b> (offers ${S.offersSeen}) &nbsp; 🎲 Reroll/Banish/Skip left <b>${S.rerolls}/${S.banishes}/${S.skips}</b>`;
+   `👥 <b>${CHARS[S.char].name}</b> &nbsp; 📜 Quests <b>${S.qDone}/3</b> &nbsp; ⛩ Shrines <b>${S.shrineUses}</b> &nbsp; 🛒 Turrets <b>${S.turretDeployed}</b>${S.char==='baker'?` &nbsp; 🍞 Loaves proofed <b>${S.loavesProofed}</b> (best x${S.loafBest})`:''} &nbsp; 🧾 Queues scattered <b>${S.queueHeadKills}</b> &nbsp; 🩸 Best execution <b>${S.bestExecution}</b> &nbsp; 🕳️ Voids survived <b>${S.voidsSurvived}/${S.voidsSeen}</b> (mini ${S.miniVoidsSurvived}/${S.miniVoidsSeen}, interrupts ${S.voidInterrupts}) &nbsp; 🌸 Healed <b>${S.healed}</b> &nbsp; 🏬 Dept time <b>${Math.round(S.zoneTime)}s</b> &nbsp; 🏷 Flash Sale <b>${Math.round(S.saleTime)}s</b> &nbsp; 🎆 Midnight beacons <b>${S.beaconsClaimed}/${S.beaconsSeen}</b> &nbsp; ❄ Shatter kills <b>${S.shatterKills||0}</b> &nbsp; 🌡 Fresh rotations <b>${S.freshClaims||0}</b> (overheats ${S.overheats||0}) &nbsp; 👑 VIP scattered <b>${S.vipScattered}/${S.vipSeen}</b> &nbsp; ★ Pity triggers <b>${S.pityTriggers}</b> (offers ${S.offersSeen}) &nbsp; 🎲 Reroll/Banish/Skip left <b>${S.rerolls}/${S.banishes}/${S.skips}</b>`;
  renderShop($('shop2'),$('bank2'));
  $('quests').classList.add('hidden');
  setTimeout(()=>$('over').classList.remove('hidden'),700);
