@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LAST SHIFT SURVIVOR V19 — HEAT ROTATION</title>
+<title>LAST SHIFT SURVIVOR V20 — SHIFT CARD</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#070812;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -76,6 +76,19 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 @keyframes pityFlip{0%{transform:rotateY(90deg) scale(.7);opacity:0}55%{transform:rotateY(-14deg) scale(1.09);opacity:1}100%{transform:rotateY(0) scale(1)}}
 #nearMiss{font-weight:900;color:#ff9ecb;font-size:clamp(16px,3vw,24px);text-shadow:0 0 16px #ff3b9d88,0 2px 4px #000;line-height:1.5}
 #buffs{position:absolute;top:64px;left:14px;z-index:6;font-weight:900;color:#b6ff5e;text-shadow:0 0 10px #37f2a2,0 2px 4px #000;pointer-events:none}
+
+#gradeBadge{display:flex;align-items:center;gap:16px;justify-content:center}
+#gradeLetter{font-size:clamp(64px,14vw,110px);font-weight:900;line-height:1;padding:6px 26px;border-radius:22px;border:4px solid #ffe95e;color:#ffe95e;text-shadow:0 0 24px #ffe95e88;background:linear-gradient(180deg,#2a2a12,#14142c);animation:gradePop .55s cubic-bezier(.2,1.6,.4,1)}
+#gradeLetter.gS{border-color:#ffd700;color:#ffd700;box-shadow:0 0 42px #ffd700aa}
+#gradeLetter.gA{border-color:#37f2a2;color:#37f2a2;box-shadow:0 0 30px #37f2a288}
+#gradeLetter.gB{border-color:#4de3ff;color:#4de3ff}
+#gradeLetter.gC{border-color:#ff9e5e;color:#ff9e5e}
+#gradeLetter.gD{border-color:#8a8aa8;color:#b8b8d0}
+@keyframes gradePop{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+#gradeMeta{text-align:left;font-weight:800;line-height:1.5}
+#gradeMeta .pts{font-size:clamp(18px,3.4vw,26px);color:#fff}
+#gradeMeta .next{color:#ffe95e;font-size:clamp(13px,2.4vw,17px)}
+#shareRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas><div id="flash"></div>
@@ -89,7 +102,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="start" class="overlay">
  <img class="heroimg" id="titleImg" alt="Nova"><h1>LAST SHIFT<br><span>SURVIVOR</span></h1>
  <div class="sub">🕛 Midnight. The customers have gone feral.<br><b>Just MOVE</b> — your weapons fire themselves!<br>WASD / Drag / 🎮 stick move &nbsp;•&nbsp; SPACE dash &nbsp;•&nbsp; ESC pause &nbsp;•&nbsp; E ultimate when pink bar full &nbsp;•&nbsp; Grab green <b style="color:#37f2a2">Years ◆</b> &nbsp;•&nbsp; Survive 5:00 &nbsp;•&nbsp; Kill the Auditor!<br>⛩ <b style="color:#ffe95e">Shrines</b>: pay Years ◆ for % boosts (price rises each use) &nbsp;•&nbsp; 📜 Clear 3 quests per shift for bonus Years!<br>🎲 <b style="color:#ffe95e">Reroll / Banish / Skip</b> level-up cards to shape your build (buy more charges in the shop below)!<br>★ <b style="color:#ffe95e">Jackpot Pity</b>: 6 dry offers in a row (no Evolution / New Weapon) guarantees a jackpot card next offer — watch the pity pips!<br>🕳️ <b style="color:#c77dff">Void Apprentices</b>: elite knights chant a mini void when their shield breaks — kill them mid-chant to interrupt it, or dash out before it collapses!</div>
- <div class="sub" style="font-size:15px;color:#ffe95e">🌡 <b>V19 HEAT ROTATION</b> — departments now heat up while you camp them: buffs fade as the floor glows, at 100% the aisle OVERHEATS and locks for 9s. Rotate to a FRESH aisle (heat &lt;25%) for +4 ult. Keep moving, Nova!</div>
+ <div class="sub" style="font-size:15px;color:#ffe95e">🪪 <b>V20 SHIFT CARD</b> — every shift now ends with an S–D grade and a downloadable share card. How close were you to the next grade?</div>
  <div class="optrow" id="charRow"></div>
  <div class="optrow" id="diffRow">
   <button class="optbtn diff on" data-diff="normal">🟢 NORMAL</button>
@@ -126,7 +139,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="levelup" class="overlay hidden"><h1 style="font-size:clamp(30px,6vw,54px)">LEVEL UP!</h1><div id="pityLine"></div><div class="cards" id="cards"></div><div class="optrow"><button class="optbtn" id="rerollBtn">🎲 REROLL [R]</button><button class="optbtn" id="skipBtn">⏭ SKIP +XP [X]</button></div><div class="sub" id="banishHint" style="font-size:13px"></div></div>
 
 <div id="over" class="overlay hidden">
- <img class="heroimg" id="overImg" alt=""><h1 id="overTitle">SHIFT OVER</h1><div id="nearMiss"></div><div class="stats" id="overStats"></div>
+ <img class="heroimg" id="overImg" alt=""><h1 id="overTitle">SHIFT OVER</h1><div id="gradeBadge"><div id="gradeLetter">?</div><div id="gradeMeta"></div></div><div id="nearMiss"></div><div class="stats" id="overStats"></div><div id="shareRow"><button class="optbtn" id="cardBtn">🪪 DOWNLOAD SHIFT CARD</button><button class="optbtn" id="copyBtn">📋 COPY SHARE TEXT</button></div>
  <button class="bigbtn" id="again">↻ NEXT SHIFT</button>
  <button class="optbtn" id="toTitle">👥 CHANGE CHARACTER / TITLE</button>
  <div id="bank2"></div><div class="shop" id="shop2"></div>
@@ -248,7 +261,8 @@ const ACHS=[
  {id:'voidinterrupt',ico:'🛡️',name:'Void Interrupt',desc:'Kill an elite knight mid void-chant',test:()=>S&&S.voidInterrupts>=1},
  {id:'midnight',ico:'🎆',name:'Happy New Year!',desc:'Claim 2 Midnight Countdown beacons in one shift',test:()=>S&&S.beaconsClaimed>=2},
  {id:'deepfreeze',ico:'❄️',name:'Deep Freeze',desc:'Shatter 120 slowed customers as the Freezer in one shift',test:()=>S&&S.shatterKills>=120},
- {id:'heatrotation',ico:'🌡',name:'Heat Rotation',desc:'Claim 6 FRESH AISLE rotation bonuses in one shift',test:()=>S&&S.freshClaims>=6}];
+ {id:'heatrotation',ico:'🌡',name:'Heat Rotation',desc:'Claim 6 FRESH AISLE rotation bonuses in one shift',test:()=>S&&S.freshClaims>=6},
+ {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'}];
 let achQueue=[],achShowing=false;
 function checkAch(){for(const a of ACHS){if(!meta.ach[a.id]&&a.test()){meta.ach[a.id]=Date.now();saveMeta();achQueue.push(a);}}pumpAch();}
 function pumpAch(){if(achShowing||!achQueue.length)return;achShowing=true;const a=achQueue.shift();
@@ -1871,11 +1885,57 @@ function nearMissLine(won){
  const left=Math.max(0,300-S.t);
  return '💀 <b>'+Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0')+'</b> short of dawn'+(S.t<255?' (the Auditor arrives at 4:15)':'')+' — one more shift?';
 }
+
+// ---------- V20 SHIFT CARD: end-of-shift grade + shareable card ----------
+// Score state machine: one number, five bands. Near-miss ring shows exact pts to next band.
+const GRADE_BANDS=[['S',6500],['A',5000],['B',3400],['C',1800],['D',0]];
+function shiftScore(won){return Math.round(S.kills+S.level*40+Math.min(S.bestCombo,300)*2+S.qDone*150+(S.freshClaims||0)*30+Math.min(S.bestStreak,200)*3+Math.floor(S.t)*2+(won?800:0));}
+function gradeFor(pts){for(const [g,min] of GRADE_BANDS)if(pts>=min)return g;return 'D';}
+function nextGrade(pts){const g=gradeFor(pts);const i=GRADE_BANDS.findIndex(b=>b[0]===g);
+ return i>0?{grade:GRADE_BANDS[i-1][0],need:GRADE_BANDS[i-1][1]-pts}:null;}
+const GRADE_SND="data:audio/ogg;base64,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3Lqu677v+8KRreu6LvzCMQxHAQDgCQ4AQAU2rI5wUjQWWGjISgAgAwCAMAYhgxBCBiGEkFJKIaWUEgAAMOAAABBgQhkoNGRFABAnAAAYQymklFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSCmllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSqmklFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimVUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFIKAJCKcACQejChDBQashIASAUAAIxRSinGnIMQMeYYY9BJKClizDnGHJSSUuUchBBSaS23yjkIIaTUUm2Zc1JaizHmGDPnpKQUW805h1JSi7HmmmvupLRWa64151paqzXXnHPNubQWa64515xzyzHXnHPOOecYc84555xzzgUA4DQ4AIAe2LA6wknRWGChISsBgFQAAAIZpRhzzjnoEFKMOecchBAihRhzzjkIIVSMOeccdBBCqBhzzDkIIYSQOecchBBCCCFzDjroIIQQQgcdhBBCCKGUzkEIIYQQSighhBBCCCGEEDoIIYQQQgghhBBCCCGEUkoIIYQQQgmhlFAAAGCBAwBAgA2rI5wUjQUWGrISAAACAIAclqBSzoRBjkGPDUHKUTMNQkw50ZliTmozFVOQORCddBIZakHZXjILAACAIAAgwAQQGCAo+EIIiDEAAEGIzBAJhVWwwKAMGhzmAcADRIREAJCYoEi7uIAuA1zQxV0HQghCEIJYHEABCTg44YYn3vCEG5ygU1TqIAAAAAAACgDgAQDgoAAiIpqrsLjAyNDY4OjwCAAAAAAAFQD4AAA4PoCIiOYqLC4wMjQ2ODo8AgAAAAAAAAAAgICAAAAAAABAAAAAgIBPZ2dTAAQoYgAAAAAAACwiIkQCAAAAmJH4WBoBQCwpKCUpUkc3ODUzNzU2MjAxLi0rLCgrHwCaea72h/B9+Xg1pq9VaoonA+xQAQAAAECaz9mykWD82bJwl0Vj4fPyfZPSuTwyJoapAbYwAmwxwPdHANAbQAcAPmmecw8B5P6OXw3edagpHgP2kQnTmAAAAAAAAFTtWdulqxQEYKowEboMAAAeOd6zDwFs/3efA96pUVNcDehvVZrEAAAAAAAAgL6R9UVNEqAKnnEgAN4Y3vMPAez+dh8b3qlRUzwGwZO75EAAAAAAAAA8KP/U2aVDAAoWDQCe+N1zdwH0/o5fE76poqa4GrDV9tgABAAAAAAAAORCsh7dHYYAfui95i8CagvuPjd3facmrSmuhuX+s28dQAAAAAAAAKiwwbu3WG9BAwBeOR4H3vT2HdKP0L4OG29N8WLuerWuA+uqAAAAAKFt4dk1/ifnG+U/3xrP+nqn653nDrM6gB2+fWET9CwL4p5fTS8HYOZ/5n9Cpfu8RAF8AjAB3nleB14CwI3uhK/6foeayF1TfJ06KWwFaUEDGBOEAAAAAD3wLuTn6LJUjcW5DSCC+NDNLjowAf4K8N+DADD9Mk8A6DQASAA+WV6G3wVwq4dw8/4KR03xASrdh3SDA4AcAAAAAAAAL5HcPCzc6rCANwEAAF+DycFzAgDASAAA/jhehz8EMPouhM35Rslw1BQfhJ3wkKQRUAJwAgAAAAAA0ETIa7xU1GCBNRUAANyCBj8BAPZLAAD+GF4HnwIE3xE98U4/DDXFh6aPriS9AnsDgBAAAAAAAPBupf0iojfUOYH1AACAIThJABdPAH7oXYc/BAj57Wq58Y6SEVBTfIBJc2nTSZgGAAgAAAAAAFCIz9Jx9JXoBvDcAADuAdgzEX7ofQ0dAmj27Gqg1HeUDqfVFB8EFb5pyw1KAGQAAAAAAABU15Hb/oAjGdivAgCATZgIxgXAgQt+6P0emgWwtHbQvKM0UU3xAX1hCxtGYG8ADgAAAAAAgNroVTaUZx4L+FUAALABBQ6MAP5UAJ7o/ZvvAljedynQ6jv9cNQUH7APosKGF5gGQAQAAAAAAKhHScRXnPIGyC4AAEANqsB9ADisAp7o/TffBLChdmFM6jv98KgpPsC0j0GIhBmAUAAAAAAAAFSPwftyjZQAawcAAAi4hlsAnuj9L6gC6EXbBZvunT5qig9Q1X1BaDAAECgAAAAAAADKKX4XJewRuAYAAPABk2ABnuj9Z1gE0Lx2aRy6d6qxb6kpPmAndCUhAwoAUCgAAAAAAAAQAj1YLx4LyBQAANCZAJ7o/Z+gCKB57Fp50r1Th6Gm+IB+eZWEBTMACAAAAAAAAICAVN9YkwdgbQAAoAOe6P2nUgSQsXZp/tC904ajpvgAk161pk4YAAAAAAAAAAAAXq/0cxvWAPUBAACe6P2nUgSQVLs2f+jeacNRU3yACltoGgQAAAAAAAAAAIDR6UZucQpQBgAAnuj9J1cEkLx2bf+je6dOoab4gL5QF5oFCwAAAAAAAAAA4HX+y7VYA6wTAACe6P0nKALwpvaeQ7p3XVpqihew7WFJAAAAAAAAAAC4f4cs4b+JPQ8Anuj9pywC4FC7eX/p3qIsaooPcHSSOiEAAAAAAAAAAAC0YVaOK6kmoCYAAJ7o/edZ+Kgd6N5QUzwGYAwAAAAAAAAAAPC4m1JXRgE="; // CC0 notification-success-fanfare, gain -9dB, cooldown 250ms, max 1
+let gradeSndAt=0;
+function playGradeSnd(){const now=performance.now();if(now-gradeSndAt<250||muted)return;gradeSndAt=now;
+ try{const a=new Audio(GRADE_SND);a.volume=.35;a.play().catch(()=>{});}catch(e){}}
+function shareText(){const t=`${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}`;
+ return `🪪 ${S.grade}-GRADE SHIFT — ${S.score} pts as ${CHARS[S.char].name} in LAST SHIFT SURVIVOR! ☠ ${S.kills} kills · ⭐ Lv${S.level} · 🔥 ${S.bestCombo} combo · ⏱ ${t}. Free in your browser 👉 https://museviralstudio.github.io/games/`;}
+function drawShiftCard(){const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+ const gr=x.createLinearGradient(0,0,1200,630);gr.addColorStop(0,'#0b0b24');gr.addColorStop(.6,'#181040');gr.addColorStop(1,'#3a0a2e');
+ x.fillStyle=gr;x.fillRect(0,0,1200,630);
+ x.strokeStyle='#4de3ff';x.lineWidth=6;x.strokeRect(18,18,1164,594);
+ const hero=IMG[S.won?'hero_win':'hero_hurt'];
+ if(hero&&hero.complete&&hero.naturalWidth){const hh=560,hw=hh*hero.naturalWidth/hero.naturalHeight;
+  x.save();x.shadowColor='#ff3b9d';x.shadowBlur=44;x.drawImage(hero,1200-hw-40,630-hh,hw,hh);x.restore();}
+ x.textAlign='left';x.fillStyle='#4de3ff';x.font='900 58px system-ui,sans-serif';
+ x.fillText('LAST SHIFT',56,104);x.fillStyle='#ff3b9d';x.fillText('SURVIVOR',56,168);
+ const gc={S:'#ffd700',A:'#37f2a2',B:'#4de3ff',C:'#ff9e5e',D:'#b8b8d0'}[S.grade];
+ x.save();x.translate(150,360);x.rotate(-.05);x.strokeStyle=gc;x.lineWidth=8;
+ x.fillStyle='rgba(10,10,30,.85)';x.beginPath();x.roundRect(-95,-120,190,240,26);x.fill();x.stroke();
+ x.fillStyle=gc;x.font='900 170px system-ui,sans-serif';x.textAlign='center';
+ x.shadowColor=gc;x.shadowBlur=34;x.fillText(S.grade,0,62);x.restore();
+ x.textAlign='left';x.shadowBlur=0;x.fillStyle='#fff';x.font='900 54px system-ui,sans-serif';
+ x.fillText(S.score+' PTS',300,330);
+ x.font='700 34px system-ui,sans-serif';x.fillStyle='#dbe9ff';
+ const t=`${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}`;
+ x.fillText(`${CHARS[S.char].name} · ${S.won?'SURVIVED TO DAWN':'SHIFT OVER'}`,300,392);
+ x.fillText(`Kills ${S.kills} · Level ${S.level} · Best combo ${S.bestCombo}`,300,448);
+ x.fillText(`Survived ${t} · Quests ${S.qDone}/3 · Fresh rotations ${S.freshClaims||0}`,300,504);
+ x.fillStyle='#ffe95e';x.font='800 30px system-ui,sans-serif';
+ x.fillText('museviralstudio.github.io/games',56,578);return c;}
+function downloadShiftCard(){drawShiftCard().toBlob(b=>{const a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download=`last-shift-${S.grade}-grade-${S.score}pts.png`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);},'image/png');}
+
 function endGame(won,note){
- if(S.over)return;S.over=true;sfx(won?'win':'lose');
+ if(S.over)return;S.over=true;S.won=won;S.score=shiftScore(won);S.grade=gradeFor(S.score);sfx(won?'win':'lose');
  const banked=Math.max(0,S.yearsRun-S.spentYears)+S.bankedNow;meta.bank+=Math.max(0,S.yearsRun-S.spentYears);meta.stats.kills+=S.kills;if(won)meta.stats.wins++;saveMeta();checkAch();syncOptUI(); // chest/bonus years were banked instantly
  $('overImg').src=won?ASSETS.hero_win:ASSETS.hero_hurt;
  $('overTitle').innerHTML=won?'🌅 DAWN!<br><span style="color:#37f2a2">YOU SURVIVED</span>':'💀 SHIFT OVER';
+ const ng=nextGrade(S.score);
+ $('gradeLetter').textContent=S.grade;$('gradeLetter').className='g'+S.grade;
+ $('gradeLetter').style.animation='none';void $('gradeLetter').offsetWidth;$('gradeLetter').style.animation='';
+ $('gradeMeta').innerHTML=`<div class="pts">${S.score} PTS</div><div class="next">${ng?`▲ ${ng.need} pts to ${ng.grade} grade`:'★ TOP GRADE — FLAWLESS SHIFT'}</div>`;
+ setTimeout(playGradeSnd,650);
  $('nearMiss').innerHTML=nearMissLine(won);
  $('overStats').innerHTML=(note?note+'<br>':'')+
   `⏱ Survived <b>${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}</b> &nbsp; ☠ Kills <b>${S.kills}</b><br>`+
@@ -1888,6 +1948,9 @@ function endGame(won,note){
  if(autoMode&&autoRestart){$('overStats').innerHTML+='<br>🤖 AUTO-RESTART in 3s…';
   setTimeout(()=>{if(S&&S.over&&autoMode&&autoRestart)startGame();},3000);}
 }
+$('cardBtn').onclick=downloadShiftCard;
+$('copyBtn').onclick=()=>{const done=()=>{$('copyBtn').textContent='✅ COPIED!';setTimeout(()=>$('copyBtn').textContent='📋 COPY SHARE TEXT',1800);};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(shareText()).then(done).catch(()=>{});};
 $('play').onclick=startGame;$('again').onclick=startGame;
 $('toTitle').onclick=()=>{$('over').classList.add('hidden');$('hud').classList.add('hidden');$('quests').classList.add('hidden');
  $('start').classList.remove('hidden');renderShop($('shop'),$('bank'));syncOptUI();newGame();draw();};
