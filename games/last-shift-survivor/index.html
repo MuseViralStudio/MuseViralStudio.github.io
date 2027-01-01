@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LAST SHIFT SURVIVOR V22 — GOLDEN COUPON RUNNER</title>
+<title>LAST SHIFT SURVIVOR V23 — GHOST SHIFT</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#070812;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -88,13 +88,28 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 #gradeMeta{text-align:left;font-weight:800;line-height:1.5}
 #gradeMeta .pts{font-size:clamp(18px,3.4vw,26px);color:#fff}
 #gradeMeta .next{color:#ffe95e;font-size:clamp(13px,2.4vw,17px)}
+#pacewrap{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:900;font-size:clamp(11px,2vw,15px)}
+#paceLabel{color:#cdbfff;white-space:nowrap;text-shadow:0 0 10px #7b5cff}
+#pacebar{position:relative;flex:1;height:12px;background:rgba(20,16,48,.78);border:2px solid #7b5cff;border-radius:7px;overflow:visible}
+#paceGhost,#paceYou{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;transform:rotate(45deg);border:2px solid #fff}
+#paceGhost{background:#7b5cff;box-shadow:0 0 12px #7b5cff}
+#paceYou{background:#37f2a2;box-shadow:0 0 12px #37f2a2;border-radius:50%}
+#paceDiff{white-space:nowrap;min-width:118px;text-align:right}
+#gradeChar{text-align:center;min-width:118px}
+#gradeChar img{height:118px;filter:drop-shadow(0 0 18px #7b5cff88)}
+#gradeChar .gcName{font-weight:900;font-size:15px}
+#gradeChar .gcSub{font-size:12px;color:#cdbfff;font-weight:800;line-height:1.5}
+#gradeLadder{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#gradeLadder .gl{border:2px solid #4a4a7a;border-radius:10px;padding:4px 10px;font-weight:900;font-size:13px;color:#9fb7ff;background:rgba(16,16,40,.66)}
+#gradeLadder .gl.cur{border-color:#ffe95e;color:#ffe95e;box-shadow:0 0 16px #ffe95e66;transform:scale(1.08)}
 #shareRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas><div id="flash"></div>
 <div id="hud" class="hidden">
  <div id="xpbar"><div id="xpfill"></div></div>
- <div id="ultwrap"><div id="ultfill"></div></div><div id="row"><div><div id="hpwrap"><div id="hpfill"></div></div><div id="hptext">100 / 100</div></div>
+ <div id="ultwrap"><div id="ultfill"></div></div>
+ <div id="pacewrap"><div id="paceLabel">👻 GHOST PACE</div><div id="pacebar"><div id="paceGhost"></div><div id="paceYou"></div></div><div id="paceDiff"></div></div><div id="row"><div><div id="hpwrap"><div id="hpfill"></div></div><div id="hptext">100 / 100</div></div>
  <div id="timer">5:00</div><div id="streak"></div><div id="kills">☠ 0</div><div id="lvl">Lv 1</div></div>
 </div>
 <div id="quests" class="hidden"></div><div id="combo"></div><div id="banner"></div><div id="buffs"></div><div id="achToast"></div><button id="mute">🔊</button><button id="autoBtn">🤖 AUTO [T]</button><div id="autoLamp"></div>
@@ -102,7 +117,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="start" class="overlay">
  <img class="heroimg" id="titleImg" alt="Nova"><h1>LAST SHIFT<br><span>SURVIVOR</span></h1>
  <div class="sub">🕛 Midnight. The customers have gone feral.<br><b>Just MOVE</b> — your weapons fire themselves!<br>WASD / Drag / 🎮 stick move &nbsp;•&nbsp; SPACE dash &nbsp;•&nbsp; ESC pause &nbsp;•&nbsp; E ultimate when pink bar full &nbsp;•&nbsp; Grab green <b style="color:#37f2a2">Years ◆</b> &nbsp;•&nbsp; Survive 5:00 &nbsp;•&nbsp; Kill the Auditor!<br>⛩ <b style="color:#ffe95e">Shrines</b>: pay Years ◆ for % boosts (price rises each use) &nbsp;•&nbsp; 📜 Clear 3 quests per shift for bonus Years!<br>🎲 <b style="color:#ffe95e">Reroll / Banish / Skip</b> level-up cards to shape your build (buy more charges in the shop below)!<br>★ <b style="color:#ffe95e">Jackpot Pity</b>: 6 dry offers in a row (no Evolution / New Weapon) guarantees a jackpot card next offer — watch the pity pips!<br>🕳️ <b style="color:#c77dff">Void Apprentices</b>: elite knights chant a mini void when their shield breaks — kill them mid-chant to interrupt it, or dash out before it collapses!</div>
- <div class="sub" style="font-size:15px;color:#ffe95e">🎟 <b>V22 GOLDEN COUPON RUNNER</b> — a golden thief sprints through the store dropping coupons! Chase it down before it escapes in 14s: every hit shakes loose Years, catching it drops a chest. Don't let it get away!</div>
+ <div class="sub" style="font-size:15px;color:#ffe95e">👻 <b>V23 GHOST SHIFT</b> — race your best shift! A ghost pace bar tracks your personal best (first shift: the 5,000-pt house ghost). Beat the ghost at 1:00 / 2:00 / 3:00 / 4:00 for +6 ult each, then beat it at dawn for a NEW BEST. Grades are now difficulty-normalized — S means S on every difficulty.</div>
  <div class="optrow" id="charRow"></div>
  <div class="optrow" id="diffRow">
   <button class="optbtn diff on" data-diff="normal">🟢 NORMAL</button>
@@ -139,7 +154,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="levelup" class="overlay hidden"><h1 style="font-size:clamp(30px,6vw,54px)">LEVEL UP!</h1><div id="pityLine"></div><div class="cards" id="cards"></div><div class="optrow"><button class="optbtn" id="rerollBtn">🎲 REROLL [R]</button><button class="optbtn" id="skipBtn">⏭ SKIP +XP [X]</button></div><div class="sub" id="banishHint" style="font-size:13px"></div></div>
 
 <div id="over" class="overlay hidden">
- <img class="heroimg" id="overImg" alt=""><h1 id="overTitle">SHIFT OVER</h1><div id="gradeBadge"><div id="gradeLetter">?</div><div id="gradeMeta"></div></div><div id="nearMiss"></div><div class="stats" id="overStats"></div><div id="shareRow"><button class="optbtn" id="cardBtn">🪪 DOWNLOAD SHIFT CARD</button><button class="optbtn" id="copyBtn">📋 COPY SHARE TEXT</button></div>
+ <img class="heroimg" id="overImg" alt=""><h1 id="overTitle">SHIFT OVER</h1><div id="gradeBadge"><div id="gradeChar"></div><div id="gradeLetter">?</div><div id="gradeMeta"></div></div><div id="gradeLadder"></div><div id="nearMiss"></div><div class="stats" id="overStats"></div><div id="shareRow"><button class="optbtn" id="cardBtn">🪪 DOWNLOAD SHIFT CARD</button><button class="optbtn" id="copyBtn">📋 COPY SHARE TEXT</button></div>
  <button class="bigbtn" id="again">↻ NEXT SHIFT</button>
  <button class="optbtn" id="toTitle">👥 CHANGE CHARACTER / TITLE</button>
  <div id="bank2"></div><div class="shop" id="shop2"></div>
@@ -164,6 +179,7 @@ let meta;try{meta=JSON.parse(localStorage.getItem('lss_meta'))||null;}catch(e){m
 if(!meta)meta={bank:0,up:{hp:0,dmg:0,spd:0,mag:0,xp:0}};
 meta.ach=meta.ach||{};meta.stats=meta.stats||{kills:0,wins:0,runs:0};
 meta.settings=Object.assign({music:62,sfx:95},meta.settings||{});
+meta.bestScore=meta.bestScore||0;meta.bestGrade=meta.bestGrade||'';meta.bestChar=meta.bestChar||'';meta.bestDiff=meta.bestDiff||'';
 meta.chars=meta.chars||{};meta.charSel=meta.charSel||'cashier';meta.charsPlayed=meta.charsPlayed||{};meta.stats.frozenTime=meta.stats.frozenTime||0;meta.stats.deliTime=meta.stats.deliTime||0;
 function saveMeta(){try{localStorage.setItem('lss_meta',JSON.stringify(meta));}catch(e){}}
 const META_DEFS=[
@@ -268,14 +284,15 @@ const ACHS=[
  {id:'heatrotation',ico:'🌡',name:'Heat Rotation',desc:'Claim 6 FRESH AISLE rotation bonuses in one shift',test:()=>S&&S.freshClaims>=6},
  {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'},
  {id:'perfectproof',ico:'🍞',name:'Perfect Proof',desc:'Proof 5 loaves at once as the Baker',test:()=>S&&S.loafBest>=5},
- {id:'couponcatch',ico:'🎟',name:'Coupon Clipper',desc:'Catch the Golden Coupon Runner before it escapes',test:()=>S&&S.couponCaught>=1}];
+ {id:'couponcatch',ico:'🎟',name:'Coupon Clipper',desc:'Catch the Golden Coupon Runner before it escapes',test:()=>S&&S.couponCaught>=1},
+ {id:'ghostbuster',ico:'👻',name:'Ghost Buster',desc:'Beat the ghost pace target at the end of a shift',test:()=>S&&S.ghostBeatenFinal}];
 let achQueue=[],achShowing=false;
 function checkAch(){for(const a of ACHS){if(!meta.ach[a.id]&&a.test()){meta.ach[a.id]=Date.now();saveMeta();achQueue.push(a);}}pumpAch();}
 function pumpAch(){if(achShowing||!achQueue.length)return;achShowing=true;const a=achQueue.shift();
  const el=$('achToast');el.innerHTML='🏆 ACHIEVEMENT<br>'+a.ico+' '+a.name+'<div style="font-size:12px;color:#fff">'+a.desc+'</div>';
  el.classList.add('show');sfx('chest');
  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{achShowing=false;pumpAch();},400);},2600);}
-function renderAchLine(){$('achLine').textContent='🏆 Achievements '+Object.keys(meta.ach).length+' / '+ACHS.length+'   ·   ☠ Total kills '+meta.stats.kills+'   ·   🌅 Wins '+meta.stats.wins;}
+function renderAchLine(){$('achLine').textContent='🏆 Achievements '+Object.keys(meta.ach).length+' / '+ACHS.length+'   ·   ☠ Total kills '+meta.stats.kills+'   ·   🌅 Wins '+meta.stats.wins+(meta.bestScore?'   ·   👻 Best '+meta.bestScore+' pts ('+meta.bestGrade+')':'');}
 let _syncKey='';function syncOptUI(){const _k=[autoMode,autoRestart,dailyMode,difficulty,S&&S.autoPauseT>0?1:0,Object.keys(meta.ach).length,meta.stats.kills,meta.stats.wins].join('|');if(_k===_syncKey)return;_syncKey=_k;
  $('autoOpt').textContent='🤖 AUTO MODE: '+(autoMode?'ON':'OFF');$('autoOpt').classList.toggle('on',autoMode);
  $('autoRestartOpt').textContent='🔁 AUTO-RESTART: '+(autoRestart?'ON':'OFF');$('autoRestartOpt').classList.toggle('on',autoRestart);
@@ -630,7 +647,7 @@ function newGame(){
   magnet:95*(1+m.mag*.25),xpMul:1+m.xp*.10,armor:0,crit:.05,regen:0,
   weapons:{scanner:{lv:1,t:0,evo:false}},passives:{},
   enemies:[],gems:[],parts:[],texts:[],projs:[],zones:[],beams:[],chests:[],
-  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null,couponT:75,couponSeen:0,couponCaught:0,couponEscaped:0,couponsDropped:0};
+  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null,couponT:75,couponSeen:0,couponCaught:0,couponEscaped:0,couponsDropped:0,diffKey:difficulty,ghostTarget:(meta.bestScore||5000),ghostHouse:!meta.bestScore,ghostBeats:0,ghostMile:0,ghostBeatenFinal:false,newBest:false};
  {const c=CHARS[charUnlocked(meta.charSel)?meta.charSel:'cashier'];S.char=charUnlocked(meta.charSel)?meta.charSel:'cashier';
   S.maxhp+=c.hp;S.hp=S.maxhp;S.speed*=c.spd;S.dmgMul*=c.dmg;S.armor+=c.armor;S.crit+=c.crit;S.xpMul+=c.xp;S.magnet*=c.mag;S.regen+=c.regen||0;S.rushOn=false;S.rushCount=0;S.shatterKills=0;S.frozenTimeRun=0;S.loafStacks=0;S.loafKills=0;S.loafBest=0;S.loavesProofed=0;
   S.weapons={};S.weapons[c.weapon]={lv:1,t:0,evo:false};}
@@ -1219,6 +1236,7 @@ function update(dt){
  S.px+=S.vx*dt;S.py+=S.vy*dt;collideShelves({get x(){return S.px},set x(v){S.px=v},get y(){return S.py},set y(v){S.py=v}},17);updateDepartments(dt);updateBeacon(dt);
  for(const tr of S.trail)tr.t+=dt;S.trail=S.trail.filter(t=>t.t<.35);
  S.comboT-=dt;if(S.comboT<=0)S.combo=0;
+ updateGhost();
  if(S.bannerT>0){S.bannerT-=dt;if(S.bannerT<=0)$('banner').textContent='';}
  // random events
  if(S.event){S.eventT-=dt;if(S.eventT<=0)S.event=null;}
@@ -1345,6 +1363,12 @@ function updateHud(){
  $('kills').textContent='☠ '+S.kills;
  $('lvl').textContent='Lv '+S.level;
  $('ultfill').style.width=S.ult+'%';
+ {const live=shiftScore(false),pace=ghostPaceAt(S.t),diff=live-pace;
+  $('paceGhost').style.left=clamp(pace/S.ghostTarget*100,0,100)+'%';
+  $('paceYou').style.left=clamp(live/S.ghostTarget*100,0,100)+'%';
+  $('paceYou').style.background=diff>=0?'#37f2a2':'#ff5e8a';
+  $('paceDiff').textContent=(S.ghostHouse?'HOUSE ':'BEST ')+S.ghostTarget+' · '+(diff>=0?'▲ +'+diff:'▼ '+diff);
+  $('paceDiff').style.color=diff>=0?'#37f2a2':'#ff5e8a';}
  $('combo').textContent=S.combo>=5?S.combo+' COMBO '+comboRank(S.combo)+(S.ult>=100?'  ⚡E ULT READY!':''):'';
  $('streak').textContent=S.streak>=8?'🔥 '+S.streak+' STREAK!':'';
  $('buffs').textContent=[S.zoneId?(()=>{const d=S.depts.find(x=>x.id===S.zoneId)||{};return (d.name||'')+' '+(d.buff||'')+' 🌡'+Math.round(d.heat||0)+'%'+(d.lockT>0?' LOCKED '+Math.ceil(d.lockT)+'s':' eff '+Math.round(deptEff(d)*100)+'%');})():'',S.starT>0?'⭐ STAR '+Math.ceil(S.starT):'',S.xpDoubleT>0?'✨ 2x YEARS '+Math.ceil(S.xpDoubleT):'',S.beacon?'🎆 MIDNIGHT DROP '+Math.ceil(S.beacon.t)+'s':'',(()=>{const cp=S.enemies.find(e=>e.type==='coupon'&&!e.dead);return cp?'🎟 COUPON RUNNER '+Math.ceil(cp.escapeT)+'s':'';})(),S.saleId?'🏷 FLASH SALE '+((S.depts.find(d=>d.id===S.saleId)||{}).name||'')+' '+Math.ceil(S.saleT)+'s':'',S.turrets.length?'🛒 TURRETS '+S.turrets.length:'',dailyMode?'📅 DAILY #'+todaySeed():'',difficulty!=='normal'?DIFFS[difficulty].label:''].filter(Boolean).join('   ');
@@ -1778,6 +1802,19 @@ function draw(){
    ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,0,17,10,0,0,TAU);ctx.fill();ctx.shadowBlur=0;
    ctx.strokeStyle='rgba(120,62,8,.85)';ctx.lineWidth=2;for(let q=-1;q<=1;q++){ctx.beginPath();ctx.moveTo(q*7-3,-6);ctx.lineTo(q*7+3,2);ctx.stroke();}
    ctx.strokeStyle='rgba(255,244,214,.75)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-4,-14);ctx.quadraticCurveTo(-7,-20,-3,-25);ctx.moveTo(4,-14);ctx.quadraticCurveTo(1,-20,5,-25);ctx.stroke();ctx.restore();}}
+{const gi=IMG['hero_stand']; // v23 ghost-shift rival silhouette trailing Nova
+  if(gi&&gi.complete&&gi.naturalWidth){const ahead=shiftScore(false)>=ghostPaceAt(S.t);
+   const gx2=px-S.face*(52+8*Math.sin(S.t*2.6)),gy2=py+4*Math.sin(S.t*3.4),gh=104,gw=gh*gi.naturalWidth/gi.naturalHeight;
+   ctx.save();ctx.globalAlpha=.30+.10*Math.sin(S.t*5);
+   ctx.filter='brightness(0) invert(1) sepia(1) hue-rotate('+(ahead?'90deg':'250deg')+') saturate(3)';
+   ctx.shadowColor=ahead?'#37f2a2':'#7b5cff';ctx.shadowBlur=22;
+   ctx.drawImage(gi,gx2-gw/2,gy2-gh*.72,gw,gh);ctx.restore();}
+  for(let k=0;k<4;k++){const mx2=px-27+k*18,my2=py-92; // milestone pips
+   ctx.save();ctx.translate(mx2,my2);ctx.rotate(Math.PI/4);
+   ctx.fillStyle=k<S.ghostBeats?'#37f2a2':'rgba(123,92,255,.35)';
+   ctx.strokeStyle=k<S.ghostBeats?'#b6ff5e':'#7b5cff';ctx.lineWidth=1.6;
+   ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=k<S.ghostBeats?10:4;
+   ctx.fillRect(-5,-5,10,10);ctx.strokeRect(-5,-5,10,10);ctx.restore();}}
  if(S.invuln>0){ctx.strokeStyle='#4de3ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,42,0,TAU);ctx.stroke();}
  // ATM orbiting bills
  if(S.weapons.atm){const lv=S.weapons.atm.lv,evo=S.weapons.atm.evo,R=(104+lv*13)*(evo?1.45:1),n=3+lv+(evo?5:0);
@@ -1945,17 +1982,39 @@ function nearMissLine(won){
 
 // ---------- V20 SHIFT CARD: end-of-shift grade + shareable card ----------
 // Score state machine: one number, five bands. Near-miss ring shows exact pts to next band.
-const GRADE_BANDS=[['S',6500],['A',5000],['B',3400],['C',1800],['D',0]];
+// v23: grades difficulty-normalized. Human-like bot sims (reaction delay + angle
+// noise + distraction pauses) showed harder difficulties inflate score via denser
+// spawns, so raw S was easier on NIGHTMARE than NORMAL. Bands scale ~+12%/+23%.
+const GRADE_BANDS_BY_DIFF={
+ normal:[['S',6500],['A',5000],['B',3400],['C',1800],['D',0]],
+ hard:[['S',7300],['A',5600],['B',3800],['C',2000],['D',0]],
+ nightmare:[['S',8000],['A',6150],['B',4200],['C',2200],['D',0]]};
+const GRADE_BANDS=GRADE_BANDS_BY_DIFF.normal;
+function bandsFor(diffKey){return GRADE_BANDS_BY_DIFF[diffKey]||GRADE_BANDS;}
 function shiftScore(won){return Math.round(S.kills+S.level*40+Math.min(S.bestCombo,300)*2+S.qDone*150+(S.freshClaims||0)*30+Math.min(S.bestStreak,200)*3+Math.floor(S.t)*2+(won?800:0));}
-function gradeFor(pts){for(const [g,min] of GRADE_BANDS)if(pts>=min)return g;return 'D';}
-function nextGrade(pts){const g=gradeFor(pts);const i=GRADE_BANDS.findIndex(b=>b[0]===g);
- return i>0?{grade:GRADE_BANDS[i-1][0],need:GRADE_BANDS[i-1][1]-pts}:null;}
+function gradeFor(pts,diffKey){const bands=bandsFor(diffKey||(S&&S.diffKey));
+ for(const [g,min] of bands)if(pts>=min)return g;return 'D';}
+function nextGrade(pts,diffKey){const bands=bandsFor(diffKey||(S&&S.diffKey));
+ const g=gradeFor(pts,diffKey),i=bands.findIndex(b=>b[0]===g);
+ return i>0?{grade:bands[i-1][0],need:bands[i-1][1]-pts}:null;}
+// v23 GHOST SHIFT: race your personal-best pace. Pace curve is back-loaded
+// (kills/levels ramp), milestones pay ult for staying ahead, no penalty behind.
+const GHOST_MILESTONES=[60,120,180,240];
+function ghostPaceAt(t){return Math.round(S.ghostTarget*Math.pow(clamp(t/285,0,1),1.5));}
+function updateGhost(){if(S.over||S.ghostMile>=GHOST_MILESTONES.length)return;
+ if(S.t<GHOST_MILESTONES[S.ghostMile])return;
+ const mile=GHOST_MILESTONES[S.ghostMile];S.ghostMile++;
+ const live=shiftScore(false),pace=ghostPaceAt(mile);
+ if(live>=pace){S.ghostBeats++;S.ult=Math.min(100,S.ult+6);
+  dmgText(S.px,S.py-118,'👻 GHOST BEATEN @'+Math.floor(mile/60)+':00 +6 ULT ('+S.ghostBeats+'/4)','#37f2a2',true);
+  fireworks(S.px,S.py-70,36);goldHalo(S.px,S.py,96);sfx('chest');}
+ else dmgText(S.px,S.py-118,'👻 GHOST AHEAD BY '+(pace-live)+' PTS','#cdbfff',true);}
 const GRADE_SND="data:audio/ogg;base64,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3Lqu677v+8KRreu6LvzCMQxHAQDgCQ4AQAU2rI5wUjQWWGjISgAgAwCAMAYhgxBCBiGEkFJKIaWUEgAAMOAAABBgQhkoNGRFABAnAAAYQymklFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSCmllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSqmklFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimVUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFIKAJCKcACQejChDBQashIASAUAAIxRSinGnIMQMeYYY9BJKClizDnGHJSSUuUchBBSaS23yjkIIaTUUm2Zc1JaizHmGDPnpKQUW805h1JSi7HmmmvupLRWa64151paqzXXnHPNubQWa64515xzyzHXnHPOOecYc84555xzzgUA4DQ4AIAe2LA6wknRWGChISsBgFQAAAIZpRhzzjnoEFKMOecchBAihRhzzjkIIVSMOeccdBBCqBhzzDkIIYSQOecchBBCCCFzDjroIIQQQgcdhBBCCKGUzkEIIYQQSighhBBCCCGEEDoIIYQQQgghhBBCCCGEUkoIIYQQQgmhlFAAAGCBAwBAgA2rI5wUjQUWGrISAAACAIAclqBSzoRBjkGPDUHKUTMNQkw50ZliTmozFVOQORCddBIZakHZXjILAACAIAAgwAQQGCAo+EIIiDEAAEGIzBAJhVWwwKAMGhzmAcADRIREAJCYoEi7uIAuA1zQxV0HQghCEIJYHEABCTg44YYn3vCEG5ygU1TqIAAAAAAACgDgAQDgoAAiIpqrsLjAyNDY4OjwCAAAAAAAFQD4AAA4PoCIiOYqLC4wMjQ2ODo8AgAAAAAAAAAAgICAAAAAAABAAAAAgIBPZ2dTAAQoYgAAAAAAACwiIkQCAAAAmJH4WBoBQCwpKCUpUkc3ODUzNzU2MjAxLi0rLCgrHwCaea72h/B9+Xg1pq9VaoonA+xQAQAAAECaz9mykWD82bJwl0Vj4fPyfZPSuTwyJoapAbYwAmwxwPdHANAbQAcAPmmecw8B5P6OXw3edagpHgP2kQnTmAAAAAAAAFTtWdulqxQEYKowEboMAAAeOd6zDwFs/3efA96pUVNcDehvVZrEAAAAAAAAgL6R9UVNEqAKnnEgAN4Y3vMPAez+dh8b3qlRUzwGwZO75EAAAAAAAAA8KP/U2aVDAAoWDQCe+N1zdwH0/o5fE76poqa4GrDV9tgABAAAAAAAAORCsh7dHYYAfui95i8CagvuPjd3facmrSmuhuX+s28dQAAAAAAAAKiwwbu3WG9BAwBeOR4H3vT2HdKP0L4OG29N8WLuerWuA+uqAAAAAKFt4dk1/ifnG+U/3xrP+nqn653nDrM6gB2+fWET9CwL4p5fTS8HYOZ/5n9Cpfu8RAF8AjAB3nleB14CwI3uhK/6foeayF1TfJ06KWwFaUEDGBOEAAAAAD3wLuTn6LJUjcW5DSCC+NDNLjowAf4K8N+DADD9Mk8A6DQASAA+WV6G3wVwq4dw8/4KR03xASrdh3SDA4AcAAAAAAAAL5HcPCzc6rCANwEAAF+DycFzAgDASAAA/jhehz8EMPouhM35Rslw1BQfhJ3wkKQRUAJwAgAAAAAA0ETIa7xU1GCBNRUAANyCBj8BAPZLAAD+GF4HnwIE3xE98U4/DDXFh6aPriS9AnsDgBAAAAAAAPBupf0iojfUOYH1AACAIThJABdPAH7oXYc/BAj57Wq58Y6SEVBTfIBJc2nTSZgGAAgAAAAAAFCIz9Jx9JXoBvDcAADuAdgzEX7ofQ0dAmj27Gqg1HeUDqfVFB8EFb5pyw1KAGQAAAAAAABU15Hb/oAjGdivAgCATZgIxgXAgQt+6P0emgWwtHbQvKM0UU3xAX1hCxtGYG8ADgAAAAAAgNroVTaUZx4L+FUAALABBQ6MAP5UAJ7o/ZvvAljedynQ6jv9cNQUH7APosKGF5gGQAQAAAAAAKhHScRXnPIGyC4AAEANqsB9ADisAp7o/TffBLChdmFM6jv98KgpPsC0j0GIhBmAUAAAAAAAAFSPwftyjZQAawcAAAi4hlsAnuj9L6gC6EXbBZvunT5qig9Q1X1BaDAAECgAAAAAAADKKX4XJewRuAYAAPABk2ABnuj9Z1gE0Lx2aRy6d6qxb6kpPmAndCUhAwoAUCgAAAAAAAAQAj1YLx4LyBQAANCZAJ7o/Z+gCKB57Fp50r1Th6Gm+IB+eZWEBTMACAAAAAAAAICAVN9YkwdgbQAAoAOe6P2nUgSQsXZp/tC904ajpvgAk161pk4YAAAAAAAAAAAAXq/0cxvWAPUBAACe6P2nUgSQVLs2f+jeacNRU3yACltoGgQAAAAAAAAAAIDR6UZucQpQBgAAnuj9J1cEkLx2bf+je6dOoab4gL5QF5oFCwAAAAAAAAAA4HX+y7VYA6wTAACe6P0nKALwpvaeQ7p3XVpqihew7WFJAAAAAAAAAAC4f4cs4b+JPQ8Anuj9pywC4FC7eX/p3qIsaooPcHSSOiEAAAAAAAAAAAC0YVaOK6kmoCYAAJ7o/edZ+Kgd6N5QUzwGYAwAAAAAAAAAAPC4m1JXRgE="; // CC0 notification-success-fanfare, gain -9dB, cooldown 250ms, max 1
 let gradeSndAt=0;
 function playGradeSnd(){const now=performance.now();if(now-gradeSndAt<250||muted)return;gradeSndAt=now;
  try{const a=new Audio(GRADE_SND);a.volume=.35;a.play().catch(()=>{});}catch(e){}}
 function shareText(){const t=`${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}`;
- return `🪪 ${S.grade}-GRADE SHIFT — ${S.score} pts as ${CHARS[S.char].name} in LAST SHIFT SURVIVOR! ☠ ${S.kills} kills · ⭐ Lv${S.level} · 🔥 ${S.bestCombo} combo · ⏱ ${t}. Free in your browser 👉 https://museviralstudio.github.io/games/`;}
+ return `🪪 ${S.grade}-GRADE SHIFT — ${S.score} pts as ${CHARS[S.char].name} (${(DIFFS[S.diffKey]||{}).label||''}) in LAST SHIFT SURVIVOR! ☠ ${S.kills} kills · ⭐ Lv${S.level} · 🔥 ${S.bestCombo} combo · 👻 ghost pace ${S.ghostBeats}/4${S.newBest?' · ★ NEW BEST':''} · ⏱ ${t}. Free in your browser 👉 https://museviralstudio.github.io/games/`;}
 function drawShiftCard(){const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
  const gr=x.createLinearGradient(0,0,1200,630);gr.addColorStop(0,'#0b0b24');gr.addColorStop(.6,'#181040');gr.addColorStop(1,'#3a0a2e');
  x.fillStyle=gr;x.fillRect(0,0,1200,630);
@@ -1977,6 +2036,8 @@ function drawShiftCard(){const c=document.createElement('canvas');c.width=1200;c
  x.fillText(`${CHARS[S.char].name} · ${S.won?'SURVIVED TO DAWN':'SHIFT OVER'}`,300,392);
  x.fillText(`Kills ${S.kills} · Level ${S.level} · Best combo ${S.bestCombo}`,300,448);
  x.fillText(`Survived ${t} · Quests ${S.qDone}/3 · Fresh rotations ${S.freshClaims||0}`,300,504);
+ x.font='800 30px system-ui,sans-serif';x.fillStyle='#cdbfff';
+ x.fillText(`Ghost pace ${S.ghostBeats}/4${S.newBest?' · NEW BEST':''} · ${(DIFFS[S.diffKey]||{}).label||''}`,300,552);
  x.fillStyle='#ffe95e';x.font='800 30px system-ui,sans-serif';
  x.fillText('museviralstudio.github.io/games',56,578);return c;}
 function downloadShiftCard(){drawShiftCard().toBlob(b=>{const a=document.createElement('a');
@@ -1985,13 +2046,22 @@ function downloadShiftCard(){drawShiftCard().toBlob(b=>{const a=document.createE
 
 function endGame(won,note){
  if(S.over)return;S.over=true;S.won=won;S.score=shiftScore(won);S.grade=gradeFor(S.score);sfx(won?'win':'lose');
+ S.ghostBeatenFinal=S.score>=S.ghostTarget;S.newBest=S.score>(meta.bestScore||0);
+ if(S.newBest){meta.bestScore=S.score;meta.bestGrade=S.grade;meta.bestChar=S.char;meta.bestDiff=S.diffKey;}
  const banked=Math.max(0,S.yearsRun-S.spentYears)+S.bankedNow;meta.bank+=Math.max(0,S.yearsRun-S.spentYears);meta.stats.kills+=S.kills;if(won)meta.stats.wins++;saveMeta();checkAch();syncOptUI(); // chest/bonus years were banked instantly
  $('overImg').src=won?ASSETS.hero_win:ASSETS.hero_hurt;
  $('overTitle').innerHTML=won?'🌅 DAWN!<br><span style="color:#37f2a2">YOU SURVIVED</span>':'💀 SHIFT OVER';
  const ng=nextGrade(S.score);
  $('gradeLetter').textContent=S.grade;$('gradeLetter').className='g'+S.grade;
  $('gradeLetter').style.animation='none';void $('gradeLetter').offsetWidth;$('gradeLetter').style.animation='';
- $('gradeMeta').innerHTML=`<div class="pts">${S.score} PTS</div><div class="next">${ng?`▲ ${ng.need} pts to ${ng.grade} grade`:'★ TOP GRADE — FLAWLESS SHIFT'}</div>`;
+ $('gradeMeta').innerHTML=`<div class="pts">${S.score} PTS</div><div class="next">${ng?`▲ ${ng.need} pts to ${ng.grade} grade`:'★ TOP GRADE — FLAWLESS SHIFT'}</div>`
+  +`<div class="next" style="color:${S.ghostBeatenFinal?'#37f2a2':'#cdbfff'}">👻 Ghost ${S.ghostBeatenFinal?'BEATEN':'wins by '+(S.ghostTarget-S.score)+' pts'} · pace ${S.ghostBeats}/4${S.newBest?' · ★ NEW BEST!':''}</div>`;
+ {const c=CHARS[S.char];
+  $('gradeChar').innerHTML='<img src="'+(won?ASSETS.hero_win:ASSETS.hero_hurt)+'" style="filter:'+c.filter+'" alt="">'
+   +'<div class="gcName" style="color:'+c.col+'">'+c.name+'</div>'
+   +'<div class="gcSub">'+((DIFFS[S.diffKey]||{}).label||'')+(dailyMode?' · DAILY':'')+'<br>👻 Best '+meta.bestScore+' pts ('+meta.bestGrade+')</div>';
+  $('gradeLadder').innerHTML=bandsFor(S.diffKey).map(([g,min])=>
+   '<div class="gl'+(g===S.grade?' cur':'')+'">'+g+(min?' ≥'+min:'')+'</div>').join('');}
  setTimeout(playGradeSnd,650);
  $('nearMiss').innerHTML=nearMissLine(won);
  $('overStats').innerHTML=(note?note+'<br>':'')+
