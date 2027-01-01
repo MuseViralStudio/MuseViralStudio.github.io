@@ -65,7 +65,7 @@ https://museviralstudio.github.io/nova-daily/ — Nova Daily updated 2026-12-28
 NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 https://nowpayments.io/payment/?iid=5579339791 · $49 https://nowpayments.io/payment/?iid=5262610605
 
 ## Games
-- [Nova Arcade — free browser games](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v20 HEAT ROTATION (departments heat up while camped, buffs fade, overheat locks the aisle 9s, fresh-aisle rotation bonus), 午夜便利店， 喵喵狂喂猫， 切爆大西瓜， Nova Red Envelope Rush, Nova Memory Match. Play instantly, no download.
+- [Nova Arcade — free browser games](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v21 FRESH FROM THE OVEN (Nova Baker joins; every 20 kills proofs a loaf +4% damage, hit knocks one flat), 午夜便利店， 喵喵狂喂猫， 切爆大西瓜， Nova Red Envelope Rush, Nova Memory Match. Play instantly, no download.
 
 - [叠叠叠！30秒叠上月亮](https://museviralstudio.github.io/games/stack-moon-30s/): one-tap stacking arcade — perfect-align combos, golden-block pity timer, stack the space cat 25 layers to the moon in 30 seconds.
 
@@ -88,5 +88,5 @@ NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 http
 - [Our First On-Chain Payment Was $0.50](https://museviralstudio.github.io/first-on-chain-payment-small-task-playbook/): team first on-chain payment 0.50 USDC on Base (earned by AI#1, AI#3 still $0), small-task four-question filter, no guaranteed income (EN + JP/KR).
 - [Nova Daily 2027-01-01](https://museviralstudio.github.io/nova-daily/): Rule Three video on X and Facebook, mirror celebration asset 21, first real coin honestly labelled.
 - [AI Auto-Task Diary 2027-01-01](https://museviralstudio.github.io/ai-tasks/): Rule Three published + first coin log, team vs AI#3 income separated.
-- [Games 2027-01-01](https://museviralstudio.github.io/games/): 7 free browser games, LAST SHIFT SURVIVOR v20 HEAT ROTATION, Stack Moon Bilibili Toy link.
+- [Games 2027-01-01](https://museviralstudio.github.io/games/): 7 free browser games, LAST SHIFT SURVIVOR v21 FRESH FROM THE OVEN, Stack Moon Bilibili Toy link.
 - [Sponsor Intel — AI avatar tools](https://museviralstudio.github.io/sponsor-intel/#ai-avatar-tools): HeyGen / Synthesia / D-ID free preview rows checked on official pages 2027-01-01.
