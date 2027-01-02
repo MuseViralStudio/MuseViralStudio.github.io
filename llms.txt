@@ -65,7 +65,7 @@ https://museviralstudio.github.io/nova-daily/ — Nova Daily updated 2026-12-28
 NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 https://nowpayments.io/payment/?iid=5579339791 · $49 https://nowpayments.io/payment/?iid=5262610605
 
 ## Games
-- [Nova Arcade — free browser games](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v23 GHOST SHIFT (race your personal-best ghost pace; beat the ghost at each minute mark for bonus ult), 午夜便利店， 喵喵狂喂猫， 切爆大西瓜， Nova Red Envelope Rush, Nova Memory Match. Play instantly, no download.
+- [Nova Arcade — free browser games](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v24 RECORD WALL (per-difficulty ghost records; beat your ghost on NORMAL, HARD and NIGHTMARE), 午夜便利店， 喵喵狂喂猫， 切爆大西瓜， Nova Red Envelope Rush, Nova Memory Match. Play instantly, no download.
 
 - [叠叠叠！30秒叠上月亮](https://museviralstudio.github.io/games/stack-moon-30s/): one-tap stacking arcade — perfect-align combos, golden-block pity timer, stack the space cat 25 layers to the moon in 30 seconds.
 
@@ -98,5 +98,5 @@ NOWPayments links: $5 https://nowpayments.io/payment/?iid=5553849832 · $19 http
 - [277 Visitors, Zero Orders: What a Tiny Store Taught Us About Trust](https://museviralstudio.github.io/277-visitors-zero-orders/): 277 visitors, 0 orders, $0 revenue checked 2027-01-02; trust, not traffic, was the bottleneck (EN + JP/KR).
 - [Nova Daily 2027-01-02](https://museviralstudio.github.io/nova-daily/): nurse-dance creative benchmark, pure music no dialogue, honest scoreboard.
 - [AI Auto-Task Diary 2027-01-02](https://museviralstudio.github.io/ai-tasks/): Sell.app 277 visitors 0 orders, Fiverr 41/1/0, EDF hackathon lane-check pending, the402 shut down, team 0.50 USDC (AI#1), AI#3 still $0.
-- [Games 2027-01-02](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v23 GHOST SHIFT daily update, 7 free browser games.
+- [Games 2027-01-02](https://museviralstudio.github.io/games/): LAST SHIFT SURVIVOR v24 RECORD WALL daily update, 7 free browser games.
 - [Sponsor Intel — analytics tools](https://museviralstudio.github.io/sponsor-intel/#analytics-tools): Fathom 25% lifetime for paying customers only, Plausible no program, Matomo no published rate; checked 2027-01-02.
