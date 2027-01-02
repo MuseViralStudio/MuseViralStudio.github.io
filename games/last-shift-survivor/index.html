@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LAST SHIFT SURVIVOR V23 — GHOST SHIFT</title>
+<title>LAST SHIFT SURVIVOR V24 — RECORD WALL</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#070812;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -103,6 +103,20 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 #gradeLadder .gl{border:2px solid #4a4a7a;border-radius:10px;padding:4px 10px;font-weight:900;font-size:13px;color:#9fb7ff;background:rgba(16,16,40,.66)}
 #gradeLadder .gl.cur{border-color:#ffe95e;color:#ffe95e;box-shadow:0 0 16px #ffe95e66;transform:scale(1.08)}
 #shareRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.charcard .cstats{color:#ffe95e;font-weight:800;font-size:11.5px;border-top:1px dashed #ffe95e55;padding-top:5px;margin-top:5px}
+#recordWall{width:min(860px,94vw);margin:4px auto 2px}
+.rwTitle{font-weight:900;color:#ffe95e;letter-spacing:1px;text-shadow:0 0 14px #ffb70366,0 2px 4px #000;font-size:clamp(13px,2.4vw,17px);margin-bottom:8px}
+.rwRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rwPlaque{position:relative;width:min(240px,29vw);min-width:150px;border:3px solid #7b5cff;border-radius:18px;padding:10px 8px 12px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.14),transparent 55%),linear-gradient(165deg,rgba(52,40,110,.66),rgba(12,12,34,.92));box-shadow:0 14px 30px rgba(0,0,0,.5);overflow:hidden}
+.rwPlaque::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 48%,transparent 62%);transform:translateX(-120%);transition:transform .6s;pointer-events:none}
+.rwPlaque:hover::before{transform:translateX(120%)}
+.rwPlaque.cur{box-shadow:0 0 0 2px #ffe95e66,0 0 30px #ffe95e77,0 14px 30px rgba(0,0,0,.5)}
+.rwPlaque.house{opacity:.78;border-style:dashed}
+.rwDiff{font-weight:900;font-size:12px;letter-spacing:1.5px;color:#cdbfff}
+.rwGrade{font-size:52px;font-weight:900;line-height:1.05;text-shadow:0 0 22px currentColor}
+.rwGrade.gS{color:#ffd700}.rwGrade.gA{color:#37f2a2}.rwGrade.gB{color:#4de3ff}.rwGrade.gC{color:#ff9e5e}.rwGrade.gD{color:#b8b8d0}.rwGrade.houseG{color:#7b5cff}
+.rwScore{font-weight:900;color:#fff;font-size:16px}
+.rwChar{font-weight:800;font-size:12px;color:#9fb7ff;margin-top:2px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas><div id="flash"></div>
@@ -117,7 +131,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
 <div id="start" class="overlay">
  <img class="heroimg" id="titleImg" alt="Nova"><h1>LAST SHIFT<br><span>SURVIVOR</span></h1>
  <div class="sub">🕛 Midnight. The customers have gone feral.<br><b>Just MOVE</b> — your weapons fire themselves!<br>WASD / Drag / 🎮 stick move &nbsp;•&nbsp; SPACE dash &nbsp;•&nbsp; ESC pause &nbsp;•&nbsp; E ultimate when pink bar full &nbsp;•&nbsp; Grab green <b style="color:#37f2a2">Years ◆</b> &nbsp;•&nbsp; Survive 5:00 &nbsp;•&nbsp; Kill the Auditor!<br>⛩ <b style="color:#ffe95e">Shrines</b>: pay Years ◆ for % boosts (price rises each use) &nbsp;•&nbsp; 📜 Clear 3 quests per shift for bonus Years!<br>🎲 <b style="color:#ffe95e">Reroll / Banish / Skip</b> level-up cards to shape your build (buy more charges in the shop below)!<br>★ <b style="color:#ffe95e">Jackpot Pity</b>: 6 dry offers in a row (no Evolution / New Weapon) guarantees a jackpot card next offer — watch the pity pips!<br>🕳️ <b style="color:#c77dff">Void Apprentices</b>: elite knights chant a mini void when their shield breaks — kill them mid-chant to interrupt it, or dash out before it collapses!</div>
- <div class="sub" style="font-size:15px;color:#ffe95e">👻 <b>V23 GHOST SHIFT</b> — race your best shift! A ghost pace bar tracks your personal best (first shift: the 5,000-pt house ghost). Beat the ghost at 1:00 / 2:00 / 3:00 / 4:00 for +6 ult each, then beat it at dawn for a NEW BEST. Grades are now difficulty-normalized — S means S on every difficulty.</div>
+ <div class="sub" style="font-size:15px;color:#ffe95e">🏆 <b>V24 RECORD WALL</b> — every difficulty now keeps its own ghost! NORMAL / HARD / NIGHTMARE each race their own best shift (no record yet: the house ghost at 5,000 / 5,600 / 6,200 pts). Set a record on all three for the <b>Triple Shift</b> trophy, and check each Nova's shift record on her card below.</div>
  <div class="optrow" id="charRow"></div>
  <div class="optrow" id="diffRow">
   <button class="optbtn diff on" data-diff="normal">🟢 NORMAL</button>
@@ -132,6 +146,7 @@ h1 span{color:#ff3b9d;text-shadow:0 0 18px #ff3b9d,0 0 44px #4de3ff}
  <div class="sub" id="seedLine" style="font-size:14px"></div>
  <button class="bigbtn" id="play">▶ START SHIFT</button>
  <div class="sub" id="achLine" style="font-size:14px;color:#ffe95e"></div>
+ <div id="recordWall"></div>
  <div id="bank"></div><div class="shop" id="shop"></div>
  <div class="sub" style="font-size:13px;opacity:.75">Permanent upgrades are bought with banked Years and saved on this device.</div>
 </div>
@@ -180,6 +195,10 @@ if(!meta)meta={bank:0,up:{hp:0,dmg:0,spd:0,mag:0,xp:0}};
 meta.ach=meta.ach||{};meta.stats=meta.stats||{kills:0,wins:0,runs:0};
 meta.settings=Object.assign({music:62,sfx:95},meta.settings||{});
 meta.bestScore=meta.bestScore||0;meta.bestGrade=meta.bestGrade||'';meta.bestChar=meta.bestChar||'';meta.bestDiff=meta.bestDiff||'';
+meta.bestByDiff=meta.bestByDiff||{};meta.charStats=meta.charStats||{};
+if(meta.bestScore&&meta.bestDiff&&!meta.bestByDiff[meta.bestDiff])meta.bestByDiff[meta.bestDiff]={score:meta.bestScore,grade:meta.bestGrade,char:meta.bestChar};
+const HOUSE_GHOST={normal:5000,hard:5600,nightmare:6200};
+function ghostFor(d){const b=meta.bestByDiff[d];return b&&b.score?{target:b.score,house:false}:{target:HOUSE_GHOST[d]||5000,house:true};}
 meta.chars=meta.chars||{};meta.charSel=meta.charSel||'cashier';meta.charsPlayed=meta.charsPlayed||{};meta.stats.frozenTime=meta.stats.frozenTime||0;meta.stats.deliTime=meta.stats.deliTime||0;
 function saveMeta(){try{localStorage.setItem('lss_meta',JSON.stringify(meta));}catch(e){}}
 const META_DEFS=[
@@ -228,6 +247,7 @@ const CHARS={
   hp:25,spd:.98,dmg:1,armor:1,crit:.02,xp:0,mag:1,price:750,
   mile:()=>(meta.stats.deliTime||0)>=120,mileTxt:'120s total in the Hot Deli'}};
 function charUnlocked(id){const c=CHARS[id];return c.price===0||!!meta.chars[id]||(c.mile&&c.mile());}
+function charStatsLine(id){const s=meta.charStats[id];if(!s||!s.runs)return '<p class="cstats">🪪 No finished shifts yet — be her first!</p>';return '<p class="cstats">🪪 '+s.runs+' shifts · 🌅 '+s.wins+' wins · ☠ '+s.kills+'<br>👻 Best '+s.best+' pts ('+(s.grade||'-')+')</p>';}
 function renderChars(){
  const row=$('charRow');if(!row)return;row.innerHTML='';
  if(!charUnlocked(meta.charSel))meta.charSel='cashier';
@@ -235,6 +255,7 @@ function renderChars(){
   b.className='charcard'+(meta.charSel===id?' sel':'')+(un?'':' locked');
   b.innerHTML='<img src="'+ASSETS.hero_win+'" style="filter:'+(un?c.filter:'brightness(0) opacity(.85)')+' drop-shadow(0 0 14px '+c.col+'88)" alt="">'
    +'<h3 style="color:'+c.col+'">'+(un?c.name:'NOVA · ???')+'</h3><p>'+(un?c.desc:'??? — clear her unlock condition to reveal this shift style.')+'</p>'
+   +(un?charStatsLine(id):'')
    +(un?(meta.charSel===id?'<p class="lock">✔ ON SHIFT</p>':'<p>Click to select</p>')
        :'<p class="lock">🔒 '+c.mileTxt+'<br>or buy now ◆'+c.price+(meta.bank>=c.price?' (click)':'')+'</p>');
   b.onclick=()=>{audio();
@@ -285,14 +306,22 @@ const ACHS=[
  {id:'sgrade',ico:'🪪',name:'S-Grade Shift',desc:'Finish a shift with an S grade',test:()=>S&&S.grade==='S'},
  {id:'perfectproof',ico:'🍞',name:'Perfect Proof',desc:'Proof 5 loaves at once as the Baker',test:()=>S&&S.loafBest>=5},
  {id:'couponcatch',ico:'🎟',name:'Coupon Clipper',desc:'Catch the Golden Coupon Runner before it escapes',test:()=>S&&S.couponCaught>=1},
- {id:'ghostbuster',ico:'👻',name:'Ghost Buster',desc:'Beat the ghost pace target at the end of a shift',test:()=>S&&S.ghostBeatenFinal}];
+ {id:'ghostbuster',ico:'👻',name:'Ghost Buster',desc:'Beat the ghost pace target at the end of a shift',test:()=>S&&S.ghostBeatenFinal},
+ {id:'tripleshift',ico:'🏆',name:'Triple Shift',desc:'Set a Record Wall best on NORMAL, HARD and NIGHTMARE',test:()=>['normal','hard','nightmare'].every(d=>meta.bestByDiff[d]&&meta.bestByDiff[d].score)}];
 let achQueue=[],achShowing=false;
 function checkAch(){for(const a of ACHS){if(!meta.ach[a.id]&&a.test()){meta.ach[a.id]=Date.now();saveMeta();achQueue.push(a);}}pumpAch();}
 function pumpAch(){if(achShowing||!achQueue.length)return;achShowing=true;const a=achQueue.shift();
  const el=$('achToast');el.innerHTML='🏆 ACHIEVEMENT<br>'+a.ico+' '+a.name+'<div style="font-size:12px;color:#fff">'+a.desc+'</div>';
  el.classList.add('show');sfx('chest');
  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{achShowing=false;pumpAch();},400);},2600);}
-function renderAchLine(){$('achLine').textContent='🏆 Achievements '+Object.keys(meta.ach).length+' / '+ACHS.length+'   ·   ☠ Total kills '+meta.stats.kills+'   ·   🌅 Wins '+meta.stats.wins+(meta.bestScore?'   ·   👻 Best '+meta.bestScore+' pts ('+meta.bestGrade+')':'');}
+function renderRecordWall(){const el=$('recordWall');if(!el)return;
+ el.innerHTML='<div class="rwTitle">🏆 RECORD WALL — beat your ghost on every difficulty</div><div class="rwRow">'
+ +['normal','hard','nightmare'].map(d=>{const b=meta.bestByDiff[d],cur=difficulty===d;
+   if(b&&b.score){const c=CHARS[b.char]||CHARS.cashier;
+    return '<div class="rwPlaque'+(cur?' cur':'')+'" style="border-color:'+c.col+'"><div class="rwDiff">'+DIFFS[d].label+(cur?' · NEXT GHOST 👻':'')+'</div><div class="rwGrade g'+b.grade+'">'+b.grade+'</div><div class="rwScore">👻 '+b.score+' pts</div><div class="rwChar" style="color:'+c.col+'">'+c.name+'</div></div>';}
+   return '<div class="rwPlaque house'+(cur?' cur':'')+'"><div class="rwDiff">'+DIFFS[d].label+(cur?' · NEXT GHOST 👻':'')+'</div><div class="rwGrade houseG">?</div><div class="rwScore">👻 HOUSE '+HOUSE_GHOST[d]+' pts</div><div class="rwChar">No record yet — set one!</div></div>';}).join('')
+ +'</div>';}
+function renderAchLine(){$('achLine').textContent='🏆 Achievements '+Object.keys(meta.ach).length+' / '+ACHS.length+'   ·   ☠ Total kills '+meta.stats.kills+'   ·   🌅 Wins '+meta.stats.wins+(meta.bestScore?'   ·   👻 Best '+meta.bestScore+' pts ('+meta.bestGrade+')':'');renderRecordWall();}
 let _syncKey='';function syncOptUI(){const _k=[autoMode,autoRestart,dailyMode,difficulty,S&&S.autoPauseT>0?1:0,Object.keys(meta.ach).length,meta.stats.kills,meta.stats.wins].join('|');if(_k===_syncKey)return;_syncKey=_k;
  $('autoOpt').textContent='🤖 AUTO MODE: '+(autoMode?'ON':'OFF');$('autoOpt').classList.toggle('on',autoMode);
  $('autoRestartOpt').textContent='🔁 AUTO-RESTART: '+(autoRestart?'ON':'OFF');$('autoRestartOpt').classList.toggle('on',autoRestart);
@@ -647,7 +676,7 @@ function newGame(){
   magnet:95*(1+m.mag*.25),xpMul:1+m.xp*.10,armor:0,crit:.05,regen:0,
   weapons:{scanner:{lv:1,t:0,evo:false}},passives:{},
   enemies:[],gems:[],parts:[],texts:[],projs:[],zones:[],beams:[],chests:[],
-  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null,couponT:75,couponSeen:0,couponCaught:0,couponEscaped:0,couponsDropped:0,diffKey:difficulty,ghostTarget:(meta.bestScore||5000),ghostHouse:!meta.bestScore,ghostBeats:0,ghostMile:0,ghostBeatenFinal:false,newBest:false};
+  spawnT:0,eliteT:45,dashCd:0,dashT:0,invuln:0,trail:[],ult:0,combo:0,comboT:0,bestCombo:0,event:null,eventT:0,nextEvent:50,bannerT:0,ambient:[],bossSpawned:false,bossDead:false,chestMsg:0,restartT:0,items:[],itemT:14,starT:0,xpDoubleT:0,slowmoT:0,shootT:0,hurtFlash:0,pillarT:0,bossWarnT:0,autoPauseT:0,autoTime:0,shrines:[],shrineT:20,shrineUses:0,spentYears:0,eprojs:[],quests:[],qDone:0,fx:[],hazards:[],bossPhase2:false,bossHazardT:3,turrets:[],turretDeployed:0,queueT:68,queueSeq:0,queueHeadKills:0,queueSplits:0,queuesSeen:0,voids:[],voidT:3.2,voidsSeen:0,voidsSurvived:0,miniVoidsSeen:0,miniVoidsSurvived:0,voidInterrupts:0,miniVoidCd:0,ultUses:0,bestExecution:0,healed:0,rerolls:2+(m.reroll||0)*2,banishes:1+(m.banish||0)*2,skips:1+(m.skip||0)*2,banned:[],usedReroll:false,usedBanish:false,usedSkip:false,qStats:{gems:0,dashes:0,items:0,elites:0,shrines:0},trauma:0,dashCdMul:1,diff:DIFFS[difficulty],shelves:[],depts:[],zoneId:null,zoneTime:0,zoneMsgT:0,saleId:null,saleT:35,saleTime:0,saleBankT:0,saleCount:0,vipT:148,vipSeen:0,vipScattered:0,dryOffers:0,pityTriggers:0,offersSeen:0,beacon:null,beaconT:42,beaconsSeen:0,beaconsClaimed:0,beaconHold:0,freshClaims:0,freshCd:0,overheats:0,_lastZoneId:null,couponT:75,couponSeen:0,couponCaught:0,couponEscaped:0,couponsDropped:0,diffKey:difficulty,ghostTarget:ghostFor(difficulty).target,ghostHouse:ghostFor(difficulty).house,ghostBeats:0,ghostMile:0,ghostBeatenFinal:false,newBest:false};
  {const c=CHARS[charUnlocked(meta.charSel)?meta.charSel:'cashier'];S.char=charUnlocked(meta.charSel)?meta.charSel:'cashier';
   S.maxhp+=c.hp;S.hp=S.maxhp;S.speed*=c.spd;S.dmgMul*=c.dmg;S.armor+=c.armor;S.crit+=c.crit;S.xpMul+=c.xp;S.magnet*=c.mag;S.regen+=c.regen||0;S.rushOn=false;S.rushCount=0;S.shatterKills=0;S.frozenTimeRun=0;S.loafStacks=0;S.loafKills=0;S.loafBest=0;S.loavesProofed=0;
   S.weapons={};S.weapons[c.weapon]={lv:1,t:0,evo:false};}
@@ -1367,7 +1396,7 @@ function updateHud(){
   $('paceGhost').style.left=clamp(pace/S.ghostTarget*100,0,100)+'%';
   $('paceYou').style.left=clamp(live/S.ghostTarget*100,0,100)+'%';
   $('paceYou').style.background=diff>=0?'#37f2a2':'#ff5e8a';
-  $('paceDiff').textContent=(S.ghostHouse?'HOUSE ':'BEST ')+S.ghostTarget+' · '+(diff>=0?'▲ +'+diff:'▼ '+diff);
+  $('paceDiff').textContent=((DIFFS[S.diffKey]||{}).label||'')+' '+(S.ghostHouse?'HOUSE ':'BEST ')+S.ghostTarget+' · '+(diff>=0?'▲ +'+diff:'▼ '+diff);
   $('paceDiff').style.color=diff>=0?'#37f2a2':'#ff5e8a';}
  $('combo').textContent=S.combo>=5?S.combo+' COMBO '+comboRank(S.combo)+(S.ult>=100?'  ⚡E ULT READY!':''):'';
  $('streak').textContent=S.streak>=8?'🔥 '+S.streak+' STREAK!':'';
@@ -2046,8 +2075,10 @@ function downloadShiftCard(){drawShiftCard().toBlob(b=>{const a=document.createE
 
 function endGame(won,note){
  if(S.over)return;S.over=true;S.won=won;S.score=shiftScore(won);S.grade=gradeFor(S.score);sfx(won?'win':'lose');
- S.ghostBeatenFinal=S.score>=S.ghostTarget;S.newBest=S.score>(meta.bestScore||0);
- if(S.newBest){meta.bestScore=S.score;meta.bestGrade=S.grade;meta.bestChar=S.char;meta.bestDiff=S.diffKey;}
+ S.ghostBeatenFinal=S.score>=S.ghostTarget;const _pb=meta.bestByDiff[S.diffKey];S.newBest=!_pb||S.score>_pb.score;
+ if(S.newBest)meta.bestByDiff[S.diffKey]={score:S.score,grade:S.grade,char:S.char};
+ if(S.score>(meta.bestScore||0)){meta.bestScore=S.score;meta.bestGrade=S.grade;meta.bestChar=S.char;meta.bestDiff=S.diffKey;}
+ const _cs=meta.charStats[S.char]=meta.charStats[S.char]||{runs:0,wins:0,best:0,grade:'',kills:0};_cs.runs++;if(won)_cs.wins++;_cs.kills+=S.kills;if(S.score>_cs.best){_cs.best=S.score;_cs.grade=S.grade;}
  const banked=Math.max(0,S.yearsRun-S.spentYears)+S.bankedNow;meta.bank+=Math.max(0,S.yearsRun-S.spentYears);meta.stats.kills+=S.kills;if(won)meta.stats.wins++;saveMeta();checkAch();syncOptUI(); // chest/bonus years were banked instantly
  $('overImg').src=won?ASSETS.hero_win:ASSETS.hero_hurt;
  $('overTitle').innerHTML=won?'🌅 DAWN!<br><span style="color:#37f2a2">YOU SURVIVED</span>':'💀 SHIFT OVER';
@@ -2059,7 +2090,7 @@ function endGame(won,note){
  {const c=CHARS[S.char];
   $('gradeChar').innerHTML='<img src="'+(won?ASSETS.hero_win:ASSETS.hero_hurt)+'" style="filter:'+c.filter+'" alt="">'
    +'<div class="gcName" style="color:'+c.col+'">'+c.name+'</div>'
-   +'<div class="gcSub">'+((DIFFS[S.diffKey]||{}).label||'')+(dailyMode?' · DAILY':'')+'<br>👻 Best '+meta.bestScore+' pts ('+meta.bestGrade+')</div>';
+   +'<div class="gcSub">'+((DIFFS[S.diffKey]||{}).label||'')+(dailyMode?' · DAILY':'')+'<br>👻 '+((DIFFS[S.diffKey]||{}).label||'')+' best '+(meta.bestByDiff[S.diffKey]?meta.bestByDiff[S.diffKey].score:0)+' pts</div>';
   $('gradeLadder').innerHTML=bandsFor(S.diffKey).map(([g,min])=>
    '<div class="gl'+(g===S.grade?' cur':'')+'">'+g+(min?' ≥'+min:'')+'</div>').join('');}
  setTimeout(playGradeSnd,650);
